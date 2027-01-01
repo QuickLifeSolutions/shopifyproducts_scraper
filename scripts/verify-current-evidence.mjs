@@ -40,5 +40,10 @@ assert(fs.readFileSync('audit/current/verified-abort-active-log.txt','utf8').inc
 const production=read('audit/current/production-unchanged.json');
 assert.deepEqual(production.before,production.after);
 assert.deepEqual(JSON.parse(production.exampleRunInput.body),read('examples/api-input.json'));
-for(const item of read('audit/current/runtime-manifest.json'))assert.equal(createHash('sha256').update(fs.readFileSync(item.path)).digest('hex'),item.sha256,item.path);
+for(const item of read('audit/current/runtime-manifest.json')){
+    // Git checks out LF on Linux; the raw uploaded Windows file hashes are
+    // retained separately as provenance rather than used as portable hashes.
+    const text=fs.readFileSync(item.path,'utf8').replaceAll('\r\n','\n');
+    assert.equal(createHash('sha256').update(text).digest('hex'),item.normalizedSha256,item.path);
+}
 console.log('Current hosted rows, output URLs, budgets, abort, source hashes and production boundaries verified; default-run rate-limit blocker remains explicit.');

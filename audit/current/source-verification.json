@@ -4,5 +4,6 @@
   "version": "1.0",
   "runtimeCommit": "77d21a65462286841c011a4746c821a0b48c23df",
   "filesMatched": 17,
-  "verifiedAt": "2027-01-01T14:21:04.645Z"
+  "verifiedAt": "2027-01-01T14:21:04.645Z",
+  "hashNormalization": "Raw upload SHA256 retained; normalizedSha256 uses LF for portable Git checkout verification. Only vendor adapter line endings differ between raw Windows upload and Git blobs."
 }
