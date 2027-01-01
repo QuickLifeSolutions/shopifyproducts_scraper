@@ -132,3 +132,11 @@ test('long source cooldown stops the run visibly and retains pending work',async
     assert(r.summary.failures.some(f=>f.message.includes('Retry-After')));
     assert(r.snapshots.at(-1).pending.some(task=>task.url.endsWith('/a')));
 });
+
+test('sitemap provenance survives discovery, filtering and extraction across two pages',async()=>{
+    const r=await run({maxRequestsPerCrawl:2,customData:{},extendScraperFunction:'({label,sourceSitemap,url,filter,customData}) => {if(label!=="FILTER_SITEMAP_URL")return;customData.pages??=[];customData.urls??=[];if(customData.pages.includes(sourceSitemap)||customData.urls.includes(url)){filter(false);return;}customData.pages.push(sourceSitemap);customData.urls.push(url);}',extendOutputFunction:'({item,context}) => ({...item,source_sitemap:context.sourceSitemap})'});
+    assert.equal(r.summary.status,'SUCCEEDED');assert.equal(r.rows.length,4);
+    const pages=[...new Set(r.rows.map(row=>row.source_sitemap))];
+    assert.deepEqual(pages,[`${root}sitemap_products_1.xml?from=1&to=2`,`${root}sitemap_products_2.xml?from=3&to=4`]);
+    assert.equal(new Set(r.rows.map(row=>row.id)).size,2);
+});

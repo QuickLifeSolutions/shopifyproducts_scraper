@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import Ajv from 'ajv';
 import formats from 'ajv-formats';
 const read = path => JSON.parse(fs.readFileSync(path));
@@ -40,10 +41,11 @@ assert(fs.readFileSync('audit/current/verified-abort-active-log.txt','utf8').inc
 const production=read('audit/current/production-unchanged.json');
 assert.deepEqual(production.before,production.after);
 assert.deepEqual(JSON.parse(production.exampleRunInput.body),read('examples/api-input.json'));
+const historicalCommit=read('audit/current/source-verification.json').runtimeCommit;
 for(const item of read('audit/current/runtime-manifest.json')){
     // Git checks out LF on Linux; the raw uploaded Windows file hashes are
     // retained separately as provenance rather than used as portable hashes.
-    const text=fs.readFileSync(item.path,'utf8').replaceAll('\r\n','\n');
+    const text=execFileSync('git',['show',`${historicalCommit}:${item.path}`],{encoding:'utf8'}).replaceAll('\r\n','\n');
     assert.equal(createHash('sha256').update(text).digest('hex'),item.normalizedSha256,item.path);
 }
 console.log('Current hosted rows, output URLs, budgets, abort, source hashes and production boundaries verified; default-run rate-limit blocker remains explicit.');

@@ -46,6 +46,7 @@ export async function entry() {
         close: transport.close,
         push: (row) => Actor.pushData(row),
         onRequest: (details) => { const url = new URL(details.url); log.info('Fetching public resource', { ...details, url: `${url.origin}${url.pathname}` }); },
+        onRateLimit: details => log.warning('Rate limited; respecting cooldown before the next proxy session', details),
         save: async (state) => { await Actor.setValue('CHECKPOINT', { input, state }); await Actor.setValue('RUN_SUMMARY', state.summary); },
         onCancel: (cancel) => { Actor.on('aborting', cancel); Actor.on('migrating', cancel); process.once('SIGINT', cancel); process.once('SIGTERM', cancel); },
     }); } finally { await transport.close(); }

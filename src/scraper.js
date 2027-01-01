@@ -32,7 +32,7 @@ export async function scrape(input, io) {
     let extendOutput = ({ item }) => item;
     let extendScraper = () => {};
     const helpers = { fns, input, customData: input.customData, Apify: Actor };
-    const enqueue = (url, label, root) => {
+    const enqueue = (url, label, root, sourceSitemap) => {
         const u = fns.publicUrl(url);
         if (!fns.sameStore(u.href, root)) throw new Error('Cross-store discovered URL rejected');
         if (u.protocol === 'http:' && new URL(root).protocol === 'https:') throw new Error('HTTPS downgrade rejected');
@@ -40,7 +40,7 @@ export async function scrape(input, io) {
         const key = `${label}:${u.href}`;
         if (seen.has(key) || state.pending.some((p) => `${p.label}:${p.url}` === key)) return;
         if (state.pending.length >= 100000) throw new Error('Discovery queue safety limit reached (100000 URLs)');
-        state.pending.push({ url: u.href, label, root });
+        state.pending.push({ url: u.href, label, root, ...(sourceSitemap ? { sourceSitemap } : {}) });
     };
     const request = async (url, root) => {
         let current = url;
@@ -59,7 +59,11 @@ export async function scrape(input, io) {
                 };
                 if (!io.managesAttempts) onAttempt();
                 try {
-                    response = await io.get(current, { signal: controller.signal, onAttempt });
+                    response = await io.get(current, { signal: controller.signal, onAttempt, onRateLimit: details => {
+                        if (details.response) summary.rateLimitResponses = (summary.rateLimitResponses ?? 0) + 1;
+                        if (details.waitMillis) summary.rateLimitWaitMillis = (summary.rateLimitWaitMillis ?? 0) + details.waitMillis;
+                        if (details.response) io.onRateLimit?.({origin:new URL(current).origin,retryAfterMillis:details.retryAfterMillis});
+                    } });
                     if (response.status === 429 || response.status >= 500) throw new Error(`HTTP ${response.status}`);
                     break;
                 } catch (error) {
@@ -125,8 +129,8 @@ export async function scrape(input, io) {
                 const url = $(el).text().trim();
                 if (!/\/products\/[^/]+/.test(url)) continue;
                 let include = true;
-                await extendScraper({ ...helpers, label: 'FILTER_SITEMAP_URL', url, isProduct: true, isSitemap: false, filter: (v) => { include = include && Boolean(v); } });
-                if (include) enqueue(url, 'PRODUCT', root);
+                await extendScraper({ ...helpers, label: 'FILTER_SITEMAP_URL', url, sourceSitemap: task.url, isProduct: true, isSitemap: false, filter: (v) => { include = include && Boolean(v); } });
+                if (include) enqueue(url, 'PRODUCT', root, task.url);
             }
         } else {
             const origin = new URL(root).origin;
@@ -136,7 +140,7 @@ export async function scrape(input, io) {
                 checked.add(origin);
             })());
             await currencyLoads.get(origin);
-            const context = {};
+            const context = { sourceSitemap: task.sourceSitemap ?? null };
             await extendScraper({ ...helpers, label: 'PRENAVIGATION', crawlingContext: context, requestAsBrowserOptions: {} });
             if (input.fetchHtml) context.$ = load((await request(task.url, root)).body);
             const jsonUrl = new URL(task.url); jsonUrl.pathname = `${jsonUrl.pathname.replace(/\.json$/, '').replace(/\/$/, '')}.json`;
@@ -161,7 +165,7 @@ export async function scrape(input, io) {
             await Promise.all(batch.map(async (task) => {
                 try { const done = await handle(task); if (!cancelled && done !== false) seen.add(`${task.label}:${task.url}`); else state.pending.unshift(task); }
                 catch (error) {
-                    if (!cancelled && error.message.includes('Retry-After exceeds')) {
+                    if (!cancelled && (error.code === 'RATE_LIMITED' || error.message.includes('Retry-After exceeds'))) {
                         summary.stopReason = 'rate_limited';
                         summary.failures.push({ url: task.url, stage: task.label, message: error.message.slice(0, 400) });
                     }

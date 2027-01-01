@@ -2,7 +2,7 @@
 
 Extract public Shopify product variants for catalog analysis and price monitoring. Supply store roots to traverse their product sitemaps, or supply individual product URLs. Each default dataset row represents **one variant**, including product/variant IDs, SKU, price, observed currency, images, description and available variant attributes.
 
-JSON endpoints use `Accept: application/json` over HTTP/1.1 while retaining Crawlee session and proxy assignment. This is an HTTP scraper. It does not execute JavaScript, log in, solve challenges, guarantee access to every store, or discover private inventory. Some storefronts block public product JSON endpoints even when their sitemaps are accessible. Such failures remain visible in `RUN_SUMMARY`; partial rows are retained.
+JSON endpoints use a consistent browser-compatible HTTP/TLS profile through Crawlee’s Impit client, retaining session-based proxy assignment. No browser rendering is performed. This is an HTTP scraper. It does not execute JavaScript, log in, solve challenges, guarantee access to every store, or discover private inventory. Some storefronts block public product JSON endpoints even when their sitemaps are accessible. Such failures remain visible in `RUN_SUMMARY`; partial rows are retained.
 
 ## Quick start
 
@@ -77,7 +77,7 @@ curl --request POST \
   --header "Authorization: Bearer $APIFY_TOKEN" \
   --header 'Content-Type: application/json' \
   --data-binary @examples/api-input.json \
-  'https://api.apify.com/v2/acts/dainty_screw~shopify-products-scraper/runs?timeout=120&memory=256&maxTotalChargeUsd=0.10'
+  'https://api.apify.com/v2/acts/dainty_screw~shopify-products-scraper/runs?timeout=300&memory=256&maxTotalChargeUsd=0.10'
 ```
 
 This command targets production. Repository fixes are available there only after the owner merges and rebuilds; see [audit/STATUS.md](audit/STATUS.md) for the exact tested build and deployment status. To reproduce private tests, substitute the private Actor ID from that report and its exact tested build ID.
@@ -86,13 +86,13 @@ This command targets production. Repository fixes are available there only after
 
 Only execute JavaScript supplied by a trusted Actor owner. Extension functions are arbitrary code with the Actor's privileges, **not a sandbox**. `extendOutputFunction` receives `item`, `product`, `data`, `context`, `request`, `input`, `customData`, `fns` and the modern Apify `Actor` API as `Apify`. Return object(s) or null. Custom objects may no longer satisfy the default typed dataset contract. Preserve required fields when extending rows.
 
-`extendScraperFunction` receives SETUP, RUN, FILTER_SITEMAP_URL, PRENAVIGATION, POSTNAVIGATION and FINISHED labels. The filter hook receives `url` and `filter(boolean)`. Navigation hooks expose static request context; they do not control a browser. SDK2's internal crawler, requestList and requestQueue objects are no longer exposed. Existing hooks using those internals require migration. Start with fresh storage when moving from SDK2; its FILTERED/STATS/request-queue state is not imported.
+`extendScraperFunction` receives SETUP, RUN, FILTER_SITEMAP_URL, PRENAVIGATION, POSTNAVIGATION and FINISHED labels. The filter hook receives `url`, `sourceSitemap` and `filter(boolean)`; output hooks can inspect `context.sourceSitemap`. Navigation hooks expose static request context; they do not control a browser. SDK2's internal crawler, requestList and requestQueue objects are no longer exposed. Existing hooks using those internals require migration. Start with fresh storage when moving from SDK2; its FILTERED/STATS/request-queue state is not imported.
 
 ## Reliability and cancellation
 
-Results are written before their emission keys are marked complete. `CHECKPOINT` retains pending work and emitted IDs, and `RUN_SUMMARY` survives graceful cancellation. In-flight HTTP work and rate-limit cooldowns receive an abort signal. HTTP 429 retries honor Retry-After up to 15 seconds (otherwise stop with rate_limited); missing headers use bounded exponential cooldowns of 1–5 seconds. All retries share the HTTP attempt budget. Use Apify's graceful abort rather than force-aborting when summaries matter.
+Results are written before their emission keys are marked complete. `CHECKPOINT` retains pending work and emitted IDs, and `RUN_SUMMARY` survives graceful cancellation. In-flight HTTP work and rate-limit cooldowns receive an abort signal. HTTP 429 retries honor Retry-After with a cumulative 195-second wait budget per logical resource, covering up to three observed 60-second cooldowns. Longer/exhausted waits stop with rate_limited. Missing headers use bounded 1–5 second backoff. Cooldowns occur outside navigation timeouts; 401/403/429 retire blocked sessions within the same proxy configuration; healthy sessions are reused. One logical fetch per origin and one-second pacing avoid request bursts. Actual attempts share the retry and HTTP budgets. Use Apify's graceful abort rather than force-aborting when summaries matter.
 
-Dataset pushes and KV checkpoints are not a cross-store transaction. A hard kill between a durable push and checkpoint save can duplicate a row after resurrection. Consumers should deduplicate using hostname + `id` + `variant_id`. A migration is checkpointed as ABORTED on the outgoing container and resumes on the new container. Custom hooks and storage writes cannot always be interrupted immediately. Request timeout is 20 seconds, response size is capped at 8 MiB, redirects at five, pending discovery at 100,000 URLs, and discovered/redirected targets must stay on the same store (www alias allowed). HTTPS downgrade, credentials, private/local addresses and unsafe ports are rejected. DNS is checked before requests; DNS rebinding and a proxy's independent resolution remain residual risks.
+Dataset pushes and KV checkpoints are not a cross-store transaction. A hard kill between a durable push and checkpoint save can duplicate a row after resurrection. Consumers should deduplicate using hostname + `id` + `variant_id`. A migration is checkpointed as ABORTED on the outgoing container and resumes on the new container. Custom hooks and storage writes cannot always be interrupted immediately. HTTP/3 and direct fallback are disabled, TLS certificates are verified, native sockets receive abort signals, request timeout is 20 seconds, response size is capped at 8 MiB, redirects at five, pending discovery at 100,000 URLs, and discovered/redirected targets must stay on the same store (www alias allowed). HTTPS downgrade, credentials, private/local addresses and unsafe ports are rejected. DNS is checked before requests; DNS rebinding and a proxy's independent resolution remain residual risks.
 
 ## Development
 
@@ -119,3 +119,5 @@ After owner review: merge `codex/shopify-store-readiness` into `master`, build p
 For a fresh run, open production **Input → JSON**, replace the entire input with `examples/input.json`, save and start a **new** run using the rebuilt version. A rebuild does not reset saved inputs. For each existing saved task, open its Input → JSON and replace/update the stored input explicitly; do not overwrite customer tasks automatically. Old `urls`/`useProxy`/`waitForSelector` or helloWorld samples must be removed. For a local clean run use a fresh `CRAWLEE_STORAGE_DIR`/`APIFY_LOCAL_STORAGE_DIR` and `apify run --purge --input-file examples/input.json`.
 
 Support: [GitHub issues](https://github.com/QuickLifeSolutions/shopifyproducts_scraper/issues) or [email](mailto:codemasterdevops@gmail.com).
+
+The committed native Impit packages support Windows and Linux; `npm ci` must retain optional platform dependencies. A loopback forwarding-proxy test verifies actual proxy use. Source rate limits can still occur; changing the HTTP client does not guarantee every storefront is accessible.
