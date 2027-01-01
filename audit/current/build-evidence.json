@@ -1,0 +1,34 @@
+[
+  {
+    "id": "6wZqu0UrqbaHUIWXF",
+    "status": "SUCCEEDED",
+    "buildNumber": "1.0.8",
+    "startedAt": "2027-01-01T13:59:57.849Z",
+    "finishedAt": "2027-01-01T14:00:09.552Z",
+    "usageTotalUsd": 0.002582888888888889
+  },
+  {
+    "id": "NsEUumdw6bi5aKsli",
+    "status": "SUCCEEDED",
+    "buildNumber": "1.0.9",
+    "startedAt": "2027-01-01T14:10:08.295Z",
+    "finishedAt": "2027-01-01T14:10:30.279Z",
+    "usageTotalUsd": 0.004865555555555556
+  },
+  {
+    "id": "8IA4hWbwQSNnUj2Mw",
+    "status": "SUCCEEDED",
+    "buildNumber": "1.0.10",
+    "startedAt": "2027-01-01T14:13:52.518Z",
+    "finishedAt": "2027-01-01T14:13:54.762Z",
+    "usageTotalUsd": 0.0004782222222222223
+  },
+  {
+    "id": "pF5YkQxq8lFrbWvrx",
+    "status": "SUCCEEDED",
+    "buildNumber": "1.0.11",
+    "startedAt": "2027-01-01T14:17:42.733Z",
+    "finishedAt": "2027-01-01T14:17:46.258Z",
+    "usageTotalUsd": 0.0007684444444444444
+  }
+]

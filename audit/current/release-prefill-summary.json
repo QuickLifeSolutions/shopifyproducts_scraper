@@ -1,0 +1,19 @@
+{
+  "status": "FAILED",
+  "stopReason": "source_failures",
+  "requests": 3,
+  "sitemapPages": 0,
+  "products": 0,
+  "rows": 0,
+  "retries": 1,
+  "failures": [
+    {
+      "url": "https://www.deathwishcoffee.com/products/death-wish-coffee",
+      "stage": "PRODUCT",
+      "message": "HTTP 429 after crawler retries"
+    }
+  ],
+  "startedAt": "2027-01-01T14:14:39.595Z",
+  "finishedAt": "2027-01-01T14:14:42.441Z",
+  "elapsedMillis": 2846
+}

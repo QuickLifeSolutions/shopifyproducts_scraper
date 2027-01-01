@@ -1,0 +1,287 @@
+{
+  "before": {
+    "id": "RTtOrCLuwbdkujaID",
+    "name": "shopify-products-scraper",
+    "isPublic": true,
+    "isListed": false,
+    "actorPermissionLevel": "FULL_PERMISSIONS",
+    "defaultRunOptions": {
+      "build": "latest",
+      "timeoutSecs": 3600,
+      "memoryMbytes": 2048
+    },
+    "taggedBuilds": {
+      "beta": {
+        "buildId": "QaBhADIYeamBY3Y3M",
+        "finishedAt": "2025-09-22T15:26:20.186Z",
+        "buildNumberInt": 100013,
+        "buildNumber": "0.1.13"
+      },
+      "latest": {
+        "buildId": "mLgIXEyCRA9f2k1Tb",
+        "finishedAt": "2026-11-24T17:35:03.595Z",
+        "buildNumberInt": 10,
+        "buildNumber": "0.0.10"
+      }
+    },
+    "pricingInfos": [
+      {
+        "pricingModel": "FLAT_PRICE_PER_MONTH",
+        "reasonForChange": null,
+        "pricePerUnitUsd": 2.99,
+        "trialMinutes": 20160,
+        "createdAt": "2024-04-06T00:26:49.103Z",
+        "startedAt": "2024-04-06T00:26:49.103Z",
+        "apifyMarginPercentage": 0.2,
+        "notifiedAboutChangeAt": "2024-04-08T07:06:23.122Z"
+      },
+      {
+        "pricingModel": "FLAT_PRICE_PER_MONTH",
+        "reasonForChange": null,
+        "startedAt": "2024-05-22T16:30:25.711Z",
+        "pricePerUnitUsd": 2.99,
+        "trialMinutes": 4320,
+        "createdAt": "2024-05-08T16:30:29.762Z",
+        "apifyMarginPercentage": 0.2
+      },
+      {
+        "pricingModel": "FLAT_PRICE_PER_MONTH",
+        "reasonForChange": null,
+        "startedAt": "2024-09-08T05:15:27.262Z",
+        "pricePerUnitUsd": 9.99,
+        "trialMinutes": 4320,
+        "createdAt": "2024-08-25T05:15:34.411Z",
+        "apifyMarginPercentage": 0.2,
+        "notifiedAboutFutureChangeAt": "2024-08-25T05:15:54.528Z",
+        "notifiedAboutChangeAt": "2024-09-08T05:39:17.241Z"
+      },
+      {
+        "pricingModel": "FLAT_PRICE_PER_MONTH",
+        "reasonForChange": null,
+        "startedAt": "2025-01-05T17:16:38.279Z",
+        "pricePerUnitUsd": 9.99,
+        "trialMinutes": 1440,
+        "createdAt": "2024-12-22T17:16:42.406Z",
+        "apifyMarginPercentage": 0.2
+      },
+      {
+        "pricePerUnitUsd": 19.99,
+        "trialMinutes": 1440,
+        "pricingModel": "FLAT_PRICE_PER_MONTH",
+        "isPriceChangeNotificationSuppressed": false,
+        "reasonForChange": "Price updating $9.99→$19.99. Apify is locking rental prices forever on Mar 31 — this is my only chance to adjust. 2-3 years of updates & improvements reflect this. Thank you for your support! 🙏",
+        "startedAt": "2026-03-25T12:40:14.048Z",
+        "createdAt": "2026-03-11T12:40:16.244Z",
+        "apifyMarginPercentage": 0.2,
+        "notifiedAboutFutureChangeAt": "2026-03-11T12:40:36.405Z"
+      },
+      {
+        "minimalMaxTotalChargeUsd": null,
+        "isPPEPlatformUsagePaidByUser": true,
+        "pricingModel": "PAY_PER_EVENT",
+        "isPriceChangeNotificationSuppressed": false,
+        "pricingPerEvent": {
+          "actorChargeEvents": {
+            "apify-actor-start": {
+              "eventTitle": "Actor Start",
+              "eventDescription": "Charged when the Actor starts running. Number of events charged depends on Actor memory (one event per GB, minimum one event).",
+              "isOneTimeEvent": true,
+              "eventPriceUsd": 0.00005
+            },
+            "apify-default-dataset-item": {
+              "eventTitle": "result",
+              "eventDescription": "Single result in the default dataset.",
+              "isOneTimeEvent": false,
+              "eventTieredPricingUsd": {
+                "FREE": {
+                  "tieredEventPriceUsd": 0.002
+                },
+                "BRONZE": {
+                  "tieredEventPriceUsd": 0.0018
+                },
+                "SILVER": {
+                  "tieredEventPriceUsd": 0.0016
+                },
+                "GOLD": {
+                  "tieredEventPriceUsd": 0.0012
+                },
+                "PLATINUM": {
+                  "tieredEventPriceUsd": 0.0012
+                },
+                "DIAMOND": {
+                  "tieredEventPriceUsd": 0.0012
+                }
+              },
+              "isPrimaryEvent": true
+            }
+          }
+        },
+        "startedAt": "2026-09-14T11:09:41.149Z",
+        "createdAt": "2026-09-14T11:09:41.676Z",
+        "apifyMarginPercentage": 0.2,
+        "notifiedAboutChangeAt": "2026-09-14T11:35:58.307Z"
+      }
+    ],
+    "versions": [
+      {
+        "versionNumber": "0.0",
+        "sourceType": "GIT_REPO",
+        "gitRepoUrl": "https://github.com/QuickLifeSolutions/shopifyproducts_scraper#master",
+        "buildTag": "latest"
+      },
+      {
+        "versionNumber": "0.1",
+        "sourceType": "GIT_REPO",
+        "gitRepoUrl": "https://github.com/QuickLifeSolutions/shopifyproducts_scraper#feature/limit-timeouts",
+        "buildTag": "beta"
+      }
+    ],
+    "seoTitle": null,
+    "seoDescription": null
+  },
+  "after": {
+    "id": "RTtOrCLuwbdkujaID",
+    "name": "shopify-products-scraper",
+    "isPublic": true,
+    "isListed": false,
+    "actorPermissionLevel": "FULL_PERMISSIONS",
+    "defaultRunOptions": {
+      "build": "latest",
+      "timeoutSecs": 3600,
+      "memoryMbytes": 2048
+    },
+    "taggedBuilds": {
+      "beta": {
+        "buildId": "QaBhADIYeamBY3Y3M",
+        "finishedAt": "2025-09-22T15:26:20.186Z",
+        "buildNumberInt": 100013,
+        "buildNumber": "0.1.13"
+      },
+      "latest": {
+        "buildId": "mLgIXEyCRA9f2k1Tb",
+        "finishedAt": "2026-11-24T17:35:03.595Z",
+        "buildNumberInt": 10,
+        "buildNumber": "0.0.10"
+      }
+    },
+    "pricingInfos": [
+      {
+        "pricingModel": "FLAT_PRICE_PER_MONTH",
+        "reasonForChange": null,
+        "pricePerUnitUsd": 2.99,
+        "trialMinutes": 20160,
+        "createdAt": "2024-04-06T00:26:49.103Z",
+        "startedAt": "2024-04-06T00:26:49.103Z",
+        "apifyMarginPercentage": 0.2,
+        "notifiedAboutChangeAt": "2024-04-08T07:06:23.122Z"
+      },
+      {
+        "pricingModel": "FLAT_PRICE_PER_MONTH",
+        "reasonForChange": null,
+        "startedAt": "2024-05-22T16:30:25.711Z",
+        "pricePerUnitUsd": 2.99,
+        "trialMinutes": 4320,
+        "createdAt": "2024-05-08T16:30:29.762Z",
+        "apifyMarginPercentage": 0.2
+      },
+      {
+        "pricingModel": "FLAT_PRICE_PER_MONTH",
+        "reasonForChange": null,
+        "startedAt": "2024-09-08T05:15:27.262Z",
+        "pricePerUnitUsd": 9.99,
+        "trialMinutes": 4320,
+        "createdAt": "2024-08-25T05:15:34.411Z",
+        "apifyMarginPercentage": 0.2,
+        "notifiedAboutFutureChangeAt": "2024-08-25T05:15:54.528Z",
+        "notifiedAboutChangeAt": "2024-09-08T05:39:17.241Z"
+      },
+      {
+        "pricingModel": "FLAT_PRICE_PER_MONTH",
+        "reasonForChange": null,
+        "startedAt": "2025-01-05T17:16:38.279Z",
+        "pricePerUnitUsd": 9.99,
+        "trialMinutes": 1440,
+        "createdAt": "2024-12-22T17:16:42.406Z",
+        "apifyMarginPercentage": 0.2
+      },
+      {
+        "pricePerUnitUsd": 19.99,
+        "trialMinutes": 1440,
+        "pricingModel": "FLAT_PRICE_PER_MONTH",
+        "isPriceChangeNotificationSuppressed": false,
+        "reasonForChange": "Price updating $9.99→$19.99. Apify is locking rental prices forever on Mar 31 — this is my only chance to adjust. 2-3 years of updates & improvements reflect this. Thank you for your support! 🙏",
+        "startedAt": "2026-03-25T12:40:14.048Z",
+        "createdAt": "2026-03-11T12:40:16.244Z",
+        "apifyMarginPercentage": 0.2,
+        "notifiedAboutFutureChangeAt": "2026-03-11T12:40:36.405Z"
+      },
+      {
+        "minimalMaxTotalChargeUsd": null,
+        "isPPEPlatformUsagePaidByUser": true,
+        "pricingModel": "PAY_PER_EVENT",
+        "isPriceChangeNotificationSuppressed": false,
+        "pricingPerEvent": {
+          "actorChargeEvents": {
+            "apify-actor-start": {
+              "eventTitle": "Actor Start",
+              "eventDescription": "Charged when the Actor starts running. Number of events charged depends on Actor memory (one event per GB, minimum one event).",
+              "isOneTimeEvent": true,
+              "eventPriceUsd": 0.00005
+            },
+            "apify-default-dataset-item": {
+              "eventTitle": "result",
+              "eventDescription": "Single result in the default dataset.",
+              "isOneTimeEvent": false,
+              "eventTieredPricingUsd": {
+                "FREE": {
+                  "tieredEventPriceUsd": 0.002
+                },
+                "BRONZE": {
+                  "tieredEventPriceUsd": 0.0018
+                },
+                "SILVER": {
+                  "tieredEventPriceUsd": 0.0016
+                },
+                "GOLD": {
+                  "tieredEventPriceUsd": 0.0012
+                },
+                "PLATINUM": {
+                  "tieredEventPriceUsd": 0.0012
+                },
+                "DIAMOND": {
+                  "tieredEventPriceUsd": 0.0012
+                }
+              },
+              "isPrimaryEvent": true
+            }
+          }
+        },
+        "startedAt": "2026-09-14T11:09:41.149Z",
+        "createdAt": "2026-09-14T11:09:41.676Z",
+        "apifyMarginPercentage": 0.2,
+        "notifiedAboutChangeAt": "2026-09-14T11:35:58.307Z"
+      }
+    ],
+    "versions": [
+      {
+        "versionNumber": "0.0",
+        "sourceType": "GIT_REPO",
+        "gitRepoUrl": "https://github.com/QuickLifeSolutions/shopifyproducts_scraper#master",
+        "buildTag": "latest"
+      },
+      {
+        "versionNumber": "0.1",
+        "sourceType": "GIT_REPO",
+        "gitRepoUrl": "https://github.com/QuickLifeSolutions/shopifyproducts_scraper#feature/limit-timeouts",
+        "buildTag": "beta"
+      }
+    ],
+    "seoTitle": null,
+    "seoDescription": null
+  },
+  "exampleRunInput": {
+    "body": "{\n  \"startUrls\": [\n    {\n      \"url\": \"https://www.deathwishcoffee.com/products/death-wish-coffee\"\n    }\n  ],\n  \"maxRequestsPerCrawl\": 1,\n  \"maxItems\": 3,\n  \"maxTotalRequests\": 20,\n  \"maxSitemapPages\": 10,\n  \"maxConcurrency\": 1,\n  \"maxRequestRetries\": 3,\n  \"proxyConfig\": {\n    \"useApifyProxy\": true\n  },\n  \"checkForBanner\": true,\n  \"fetchHtml\": false,\n  \"debugLog\": false,\n  \"customData\": {},\n  \"extendOutputFunction\": \"async ({ item }) => item\",\n  \"extendScraperFunction\": \"async () => {}\"\n}\n",
+    "contentType": "application/json; charset=utf-8"
+  },
+  "verifiedAt": "2027-01-01T14:21:04.160Z"
+}

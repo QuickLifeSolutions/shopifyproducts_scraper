@@ -1,0 +1,14 @@
+{
+  "status": "SUCCEEDED",
+  "stopReason": "product_limit",
+  "requests": 5,
+  "sitemapPages": 2,
+  "products": 1,
+  "rows": 3,
+  "retries": 0,
+  "failures": [],
+  "startedAt": "2027-01-01T14:09:02.010Z",
+  "recognizedSitemaps": 1,
+  "finishedAt": "2027-01-01T14:09:04.632Z",
+  "elapsedMillis": 2622
+}

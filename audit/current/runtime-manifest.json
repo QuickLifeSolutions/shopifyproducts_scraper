@@ -1,0 +1,70 @@
+[
+  {
+    "sha256": "2c1e42dba1eb16e8f94d358c579dd005aeae1dd32f0c67bb64c70a27ead0a230",
+    "path": "Dockerfile"
+  },
+  {
+    "sha256": "11116261d8d5a7e0126b3330a645ec9a544bd0ca001b592b94e5ed950b9afed7",
+    "path": "package.json"
+  },
+  {
+    "sha256": "8775a22ff9d400f0be604abdca1e668217ebeac2c4271ea58180cc210307e95f",
+    "path": "package-lock.json"
+  },
+  {
+    "sha256": "582ec4f5eebe9fa4ce30982293fbb168c32a0ccd62ca5ca980309b7a79390c15",
+    "path": "main.js"
+  },
+  {
+    "sha256": "92e6526f0b05226f3c48b6d056ffd631c0a120d3b45abbd1b6321f42ef92f8b3",
+    "path": "README.md"
+  },
+  {
+    "sha256": "7c83757b54f1be585de1d5e96004b71eca064b05d67deff64bac8dcf097db5a3",
+    "path": "INPUT_SCHEMA.json"
+  },
+  {
+    "sha256": "801fc3aa4f932b06a68b6d03b3c20a41f903fe065f512c1a80c162050a21f96c",
+    "path": ".dockerignore"
+  },
+  {
+    "sha256": "193c0a523113d8e1aa62c79a8c817a281a06c53727e896911169cd5fc91343e2",
+    "path": "src/crawler-transport.js"
+  },
+  {
+    "sha256": "a73b5971a4c3ec170c8f12913ade69c3719feb0cf048523078e58295b86ddad0",
+    "path": "src/fns.js"
+  },
+  {
+    "sha256": "d2a3afc9a50dbecbe881df8c6c0bb190a117cebe6f4e9f232ca9b03b3f799726",
+    "path": "src/index.js"
+  },
+  {
+    "sha256": "dd4645c84d32ee57a0145a1db154372f08088d6af51075cbcf4cda8f4ad6f691",
+    "path": "src/scraper.js"
+  },
+  {
+    "sha256": "415143b1e77f8a985f0268f81106b3361c924dce8a833807adfaaa591ccb0b7d",
+    "path": ".actor/actor.json"
+  },
+  {
+    "sha256": "2a86fbf2a1147237871db881df80b253276e11e8f8db09a2daab4d3311225c3a",
+    "path": ".actor/dataset_schema.json"
+  },
+  {
+    "sha256": "8c4822b226490b19afc353dd1667bd3d3281de95452ef9e991cdd05d40d4c6ee",
+    "path": ".actor/key_value_store_schema.json"
+  },
+  {
+    "sha256": "504382a0bf11609cca238beb3264b76a95c684cfe797c1c2dc9d16eb958eebbc",
+    "path": ".actor/output_schema.json"
+  },
+  {
+    "sha256": "88ca0acc3719127fbfc5dbd9f92d1b5965da7b28153b92cf8a688a2417242de4",
+    "path": "vendor/domutils-compat/index.js"
+  },
+  {
+    "sha256": "e89189540afca0d9265b4a0de4e38f4675ed70b828f6ba031fe8a6e7835e6527",
+    "path": "vendor/domutils-compat/package.json"
+  }
+]

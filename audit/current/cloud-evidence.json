@@ -1,0 +1,1460 @@
+[
+  {
+    "name": "candidate",
+    "id": "AGB7o98gWIsbfqrjJ",
+    "actId": "EcVXdeCli75Lqff51",
+    "buildId": "6wZqu0UrqbaHUIWXF",
+    "status": "FAILED",
+    "startedAt": "2027-01-01T14:06:00.922Z",
+    "finishedAt": "2027-01-01T14:08:00.192Z",
+    "options": {
+      "build": "1.0.8",
+      "timeoutSecs": 120,
+      "memoryMbytes": 256,
+      "maxTotalChargeUsd": 0.1,
+      "isMaxTotalChargeUsdSetByUser": true,
+      "diskMbytes": 512
+    },
+    "stats": {
+      "inputBodyLen": 372,
+      "migrationCount": 0,
+      "rebootCount": 0,
+      "restartCount": 0,
+      "durationMillis": 119107,
+      "resurrectCount": 0,
+      "runTimeSecs": 119.107,
+      "metamorph": 0,
+      "computeUnits": 0.008271319444444444,
+      "memAvgBytes": 125437872.46496798,
+      "memMaxBytes": 139718656,
+      "memCurrentBytes": 0,
+      "cpuAvgUsage": 3.9728316433902404,
+      "cpuMaxUsage": 58.53444025157233,
+      "cpuCurrentUsage": 0,
+      "netRxBytes": 1479145,
+      "netTxBytes": 836903
+    },
+    "usageTotalUsd": 0.006409015732117825,
+    "output": {
+      "products": "https://api.apify.com/v2/datasets/vvP9BA4EKSMXVDEbA/items",
+      "summary": "https://api.apify.com/v2/key-value-stores/ReXFHKVDQuGQmb0bY/records/RUN_SUMMARY"
+    },
+    "datasetId": "vvP9BA4EKSMXVDEbA",
+    "keyValueStoreId": "ReXFHKVDQuGQmb0bY",
+    "rowCount": 0,
+    "datasetTotal": 0,
+    "summary": {
+      "status": "FAILED",
+      "stopReason": "request_budget",
+      "requests": 40,
+      "sitemapPages": 8,
+      "products": 0,
+      "rows": 0,
+      "retries": 15,
+      "failures": [
+        {
+          "url": "https://www.tentree.com/products/e-gift-code",
+          "stage": "PRODUCT",
+          "message": "HTTP 403 after crawler retries"
+        },
+        {
+          "url": "https://www.tentree.com/products/baby-eco-hero",
+          "stage": "PRODUCT",
+          "message": "HTTP 403 after crawler retries"
+        },
+        {
+          "url": "https://www.tentree.com/products/duo-gooders",
+          "stage": "PRODUCT",
+          "message": "HTTP 403 after crawler retries"
+        },
+        {
+          "url": "https://www.tentree.com/products/family-tree",
+          "stage": "PRODUCT",
+          "message": "HTTP 403 after crawler retries"
+        },
+        {
+          "url": "https://www.tentree.com/products/paws",
+          "stage": "PRODUCT",
+          "message": "HTTP 403 after crawler retries"
+        },
+        {
+          "url": "https://www.tentree.com/products/surfing-the-net",
+          "stage": "PRODUCT",
+          "message": "HTTP 403 after crawler retries"
+        },
+        {
+          "url": "https://www.tentree.com/products/shipping",
+          "stage": "PRODUCT",
+          "message": "HTTP 403 after crawler retries"
+        },
+        {
+          "url": "https://www.tentree.com/products/one-month",
+          "stage": "PRODUCT",
+          "message": "HTTP 403 after crawler retries"
+        },
+        {
+          "url": "https://www.tentree.com/products/one-year",
+          "stage": "PRODUCT",
+          "message": "HTTP 403 after crawler retries"
+        },
+        {
+          "url": "https://www.tentree.com/products/road-trip",
+          "stage": "PRODUCT",
+          "message": "HTTP 403 after crawler retries"
+        },
+        {
+          "url": "https://www.tentree.com/products/weekend-getaway",
+          "stage": "PRODUCT",
+          "message": "HTTP 429 after crawler retries"
+        },
+        {
+          "url": "https://www.tentree.com/products/happy-birthday",
+          "stage": "PRODUCT",
+          "message": "HTTP 403 after crawler retries"
+        },
+        {
+          "url": "https://www.tentree.com/products/tying-the-knot",
+          "stage": "PRODUCT",
+          "message": "HTTP 403 after crawler retries"
+        },
+        {
+          "url": "https://www.tentree.com/products/daily-driver",
+          "stage": "PRODUCT",
+          "message": "HTTP 403 after crawler retries"
+        },
+        {
+          "url": "https://www.tentree.com/products/sequester-a-hipster",
+          "stage": "PRODUCT",
+          "message": "HTTP 429 after crawler retries"
+        }
+      ],
+      "startedAt": "2027-01-01T14:06:03.458Z",
+      "recognizedSitemaps": 7,
+      "finishedAt": "2027-01-01T14:07:58.174Z",
+      "elapsedMillis": 114716
+    },
+    "outputUrlsSanitized": true
+  },
+  {
+    "name": "cold-source",
+    "id": "H4hqk6jvLphqgo0Pi",
+    "actId": "EcVXdeCli75Lqff51",
+    "buildId": "pF5YkQxq8lFrbWvrx",
+    "status": "FAILED",
+    "startedAt": "2027-01-01T14:19:49.160Z",
+    "finishedAt": "2027-01-01T14:19:54.484Z",
+    "options": {
+      "build": "1.0.11",
+      "timeoutSecs": 120,
+      "memoryMbytes": 256,
+      "maxTotalChargeUsd": 0.1,
+      "isMaxTotalChargeUsdSetByUser": true,
+      "diskMbytes": 512
+    },
+    "stats": {
+      "inputBodyLen": 411,
+      "migrationCount": 0,
+      "rebootCount": 0,
+      "restartCount": 0,
+      "durationMillis": 5166,
+      "resurrectCount": 0,
+      "runTimeSecs": 5.166,
+      "metamorph": 0,
+      "computeUnits": 0.00035875,
+      "memAvgBytes": 75492449.66942,
+      "memMaxBytes": 97914880,
+      "memCurrentBytes": 0,
+      "cpuAvgUsage": 28.44772876562344,
+      "cpuMaxUsage": 57.973065830721005,
+      "cpuCurrentUsage": 0,
+      "netRxBytes": 57423,
+      "netTxBytes": 26845
+    },
+    "usageTotalUsd": 0.0006198910868763924,
+    "output": {
+      "products": "https://api.apify.com/v2/datasets/JUqUj31QafIdHmRzA/items",
+      "summary": "https://api.apify.com/v2/key-value-stores/nAdtsadOqC0FnpCYd/records/RUN_SUMMARY"
+    },
+    "datasetId": "JUqUj31QafIdHmRzA",
+    "keyValueStoreId": "nAdtsadOqC0FnpCYd",
+    "rowCount": 0,
+    "datasetTotal": 0,
+    "summary": {
+      "status": "FAILED",
+      "stopReason": "rate_limited",
+      "requests": 2,
+      "sitemapPages": 0,
+      "products": 0,
+      "rows": 0,
+      "retries": 0,
+      "failures": [
+        {
+          "url": "https://artisaire.com/products/antique-silver-sealing-wax-beads",
+          "stage": "PRODUCT",
+          "message": "HTTP 429; Retry-After exceeds the 15-second retry wait limit. Retry the run later."
+        }
+      ],
+      "startedAt": "2027-01-01T14:19:51.840Z",
+      "finishedAt": "2027-01-01T14:19:53.844Z",
+      "elapsedMillis": 2004
+    },
+    "outputUrlsSanitized": true
+  },
+  {
+    "name": "empty",
+    "id": "bUWGu4nnC7MgzWwCK",
+    "actId": "EcVXdeCli75Lqff51",
+    "buildId": "6wZqu0UrqbaHUIWXF",
+    "status": "FAILED",
+    "startedAt": "2027-01-01T14:03:09.632Z",
+    "finishedAt": "2027-01-01T14:03:15.422Z",
+    "options": {
+      "build": "1.0.8",
+      "timeoutSecs": 120,
+      "memoryMbytes": 256,
+      "maxTotalChargeUsd": 0.1,
+      "isMaxTotalChargeUsdSetByUser": true,
+      "diskMbytes": 512
+    },
+    "stats": {
+      "inputBodyLen": 371,
+      "migrationCount": 0,
+      "rebootCount": 0,
+      "restartCount": 0,
+      "durationMillis": 5621,
+      "resurrectCount": 0,
+      "runTimeSecs": 5.621,
+      "metamorph": 0,
+      "computeUnits": 0.0003903472222222222,
+      "memAvgBytes": 64900278.635008276,
+      "memMaxBytes": 97775616,
+      "memCurrentBytes": 0,
+      "cpuAvgUsage": 22.05871903213791,
+      "cpuMaxUsage": 59.719347553324965,
+      "cpuCurrentUsage": 0,
+      "netRxBytes": 51118,
+      "netTxBytes": 26769
+    },
+    "usageTotalUsd": 0.0005818978863325385,
+    "output": {
+      "products": "https://api.apify.com/v2/datasets/QBqJtYco1WIZJBRDE/items",
+      "summary": "https://api.apify.com/v2/key-value-stores/fPglcNSUPDXnUkcoE/records/RUN_SUMMARY"
+    },
+    "datasetId": "QBqJtYco1WIZJBRDE",
+    "keyValueStoreId": "fPglcNSUPDXnUkcoE",
+    "rowCount": 0,
+    "datasetTotal": 0,
+    "summary": {
+      "status": "FAILED",
+      "stopReason": "exhausted",
+      "requests": 1,
+      "sitemapPages": 0,
+      "products": 0,
+      "rows": 0,
+      "retries": 0,
+      "failures": [
+        {
+          "url": "https://smylelabs.com/",
+          "stage": "ROBOTS",
+          "message": "robots.txt does not identify Shopify; disable checkForBanner only for a known Shopify store"
+        }
+      ],
+      "startedAt": "2027-01-01T14:03:12.972Z",
+      "finishedAt": "2027-01-01T14:03:15.065Z",
+      "elapsedMillis": 2093
+    },
+    "outputUrlsSanitized": true
+  },
+  {
+    "name": "final-budget",
+    "id": "CJUviMqMUGijrW8ad",
+    "actId": "EcVXdeCli75Lqff51",
+    "buildId": "NsEUumdw6bi5aKsli",
+    "status": "FAILED",
+    "startedAt": "2027-01-01T14:11:24.910Z",
+    "finishedAt": "2027-01-01T14:11:28.306Z",
+    "options": {
+      "build": "1.0.9",
+      "timeoutSecs": 120,
+      "memoryMbytes": 256,
+      "maxTotalChargeUsd": 0.1,
+      "isMaxTotalChargeUsdSetByUser": true,
+      "diskMbytes": 512
+    },
+    "stats": {
+      "inputBodyLen": 379,
+      "migrationCount": 0,
+      "rebootCount": 0,
+      "restartCount": 0,
+      "durationMillis": 3261,
+      "resurrectCount": 0,
+      "runTimeSecs": 3.261,
+      "metamorph": 0,
+      "computeUnits": 0.00022645833333333334,
+      "memAvgBytes": 89891607.79182155,
+      "memMaxBytes": 97378304,
+      "memCurrentBytes": 0,
+      "cpuAvgUsage": 35.25070421572496,
+      "cpuMaxUsage": 88.51135271807838,
+      "cpuCurrentUsage": 0,
+      "netRxBytes": 69785,
+      "netTxBytes": 37948
+    },
+    "usageTotalUsd": 0.0006949692495266597,
+    "output": {
+      "products": "https://api.apify.com/v2/datasets/kNSH3gCdNxph5xASC/items",
+      "summary": "https://api.apify.com/v2/key-value-stores/TbFqFdvl6kt2Tc257/records/RUN_SUMMARY"
+    },
+    "datasetId": "kNSH3gCdNxph5xASC",
+    "keyValueStoreId": "TbFqFdvl6kt2Tc257",
+    "rowCount": 0,
+    "datasetTotal": 0,
+    "summary": {
+      "status": "FAILED",
+      "stopReason": "request_budget",
+      "requests": 1,
+      "sitemapPages": 1,
+      "products": 0,
+      "rows": 0,
+      "retries": 0,
+      "failures": [],
+      "startedAt": "2027-01-01T14:11:26.133Z",
+      "finishedAt": "2027-01-01T14:11:27.926Z",
+      "elapsedMillis": 1793
+    },
+    "outputUrlsSanitized": true
+  },
+  {
+    "name": "final-empty",
+    "id": "UKc4zZomaheci36gL",
+    "actId": "EcVXdeCli75Lqff51",
+    "buildId": "NsEUumdw6bi5aKsli",
+    "status": "FAILED",
+    "startedAt": "2027-01-01T14:11:08.269Z",
+    "finishedAt": "2027-01-01T14:11:39.071Z",
+    "options": {
+      "build": "1.0.9",
+      "timeoutSecs": 120,
+      "memoryMbytes": 256,
+      "maxTotalChargeUsd": 0.1,
+      "isMaxTotalChargeUsdSetByUser": true,
+      "diskMbytes": 512
+    },
+    "stats": {
+      "inputBodyLen": 380,
+      "migrationCount": 0,
+      "rebootCount": 0,
+      "restartCount": 0,
+      "durationMillis": 30620,
+      "resurrectCount": 0,
+      "runTimeSecs": 30.62,
+      "metamorph": 0,
+      "computeUnits": 0.002126388888888889,
+      "memAvgBytes": 93229895.27896996,
+      "memMaxBytes": 111202304,
+      "memCurrentBytes": 0,
+      "cpuAvgUsage": 7.785928294288307,
+      "cpuMaxUsage": 89.21658660488094,
+      "cpuCurrentUsage": 0,
+      "netRxBytes": 500828,
+      "netTxBytes": 262392
+    },
+    "usageTotalUsd": 0.002713379734458195,
+    "output": {
+      "products": "https://api.apify.com/v2/datasets/MFqha5mIr3fCeCe6h/items",
+      "summary": "https://api.apify.com/v2/key-value-stores/5DZSaKdrCjiWRKSdv/records/RUN_SUMMARY"
+    },
+    "datasetId": "MFqha5mIr3fCeCe6h",
+    "keyValueStoreId": "5DZSaKdrCjiWRKSdv",
+    "rowCount": 3,
+    "datasetTotal": 3,
+    "summary": {
+      "status": "FAILED",
+      "stopReason": "product_limit",
+      "requests": 19,
+      "sitemapPages": 2,
+      "products": 1,
+      "rows": 3,
+      "retries": 7,
+      "failures": [
+        {
+          "url": "https://www.deathwishcoffee.com/products/valhalla-java-single-serve-pods",
+          "stage": "PRODUCT",
+          "message": "HTTP 429 after crawler retries"
+        },
+        {
+          "url": "https://www.deathwishcoffee.com/products/gift-card",
+          "stage": "PRODUCT",
+          "message": "HTTP 429 after crawler retries"
+        },
+        {
+          "url": "https://www.deathwishcoffee.com/products/death-wish-coffee",
+          "stage": "PRODUCT",
+          "message": "HTTP 429 after crawler retries"
+        },
+        {
+          "url": "https://www.deathwishcoffee.com/products/death-cups",
+          "stage": "PRODUCT",
+          "message": "HTTP 429 after crawler retries"
+        },
+        {
+          "url": "https://www.deathwishcoffee.com/products/valhalla-java-odin-force-blend",
+          "stage": "PRODUCT",
+          "message": "HTTP 429 after crawler retries"
+        },
+        {
+          "url": "https://www.deathwishcoffee.com/products/death-wish-and-valhalla-java-bundle",
+          "stage": "PRODUCT",
+          "message": "HTTP 429 after crawler retries"
+        },
+        {
+          "url": "https://www.deathwishcoffee.com/products/pumpkin-chai",
+          "stage": "PRODUCT",
+          "message": "HTTP 429 after crawler retries"
+        }
+      ],
+      "startedAt": "2027-01-01T14:11:11.073Z",
+      "recognizedSitemaps": 1,
+      "finishedAt": "2027-01-01T14:11:36.959Z",
+      "elapsedMillis": 25886
+    },
+    "outputUrlsSanitized": true
+  },
+  {
+    "name": "final-failure",
+    "id": "3ce6b0sDWxoWeB4Cj",
+    "actId": "EcVXdeCli75Lqff51",
+    "buildId": "NsEUumdw6bi5aKsli",
+    "status": "FAILED",
+    "startedAt": "2027-01-01T14:11:30.154Z",
+    "finishedAt": "2027-01-01T14:11:35.120Z",
+    "options": {
+      "build": "1.0.9",
+      "timeoutSecs": 120,
+      "memoryMbytes": 256,
+      "maxTotalChargeUsd": 0.1,
+      "isMaxTotalChargeUsdSetByUser": true,
+      "diskMbytes": 512
+    },
+    "stats": {
+      "inputBodyLen": 425,
+      "migrationCount": 0,
+      "rebootCount": 0,
+      "restartCount": 0,
+      "durationMillis": 4790,
+      "resurrectCount": 0,
+      "runTimeSecs": 4.79,
+      "metamorph": 0,
+      "computeUnits": 0.0003326388888888889,
+      "memAvgBytes": 63632783.71929824,
+      "memMaxBytes": 94752768,
+      "memCurrentBytes": 0,
+      "cpuAvgUsage": 25.992928429772725,
+      "cpuMaxUsage": 88.70613333333334,
+      "cpuCurrentUsage": 0,
+      "netRxBytes": 66238,
+      "netTxBytes": 32150
+    },
+    "usageTotalUsd": 0.0006155865433530675,
+    "output": {
+      "products": "https://api.apify.com/v2/datasets/4ouSD7rEe7XWmD1I4/items",
+      "summary": "https://api.apify.com/v2/key-value-stores/TrPdd75P1lhEdI9K9/records/RUN_SUMMARY"
+    },
+    "datasetId": "4ouSD7rEe7XWmD1I4",
+    "keyValueStoreId": "TrPdd75P1lhEdI9K9",
+    "rowCount": 0,
+    "datasetTotal": 0,
+    "summary": {
+      "status": "FAILED",
+      "stopReason": "source_failures",
+      "requests": 2,
+      "sitemapPages": 0,
+      "products": 0,
+      "rows": 0,
+      "retries": 0,
+      "failures": [
+        {
+          "url": "https://www.deathwishcoffee.com/products/codex-audit-missing-product-20270101",
+          "stage": "PRODUCT",
+          "message": "HTTP 429 after crawler retries"
+        }
+      ],
+      "startedAt": "2027-01-01T14:11:33.001Z",
+      "finishedAt": "2027-01-01T14:11:34.749Z",
+      "elapsedMillis": 1748
+    },
+    "outputUrlsSanitized": true
+  },
+  {
+    "name": "final-pagination",
+    "id": "uICg1pXBUcRVCSRdr",
+    "actId": "EcVXdeCli75Lqff51",
+    "buildId": "NsEUumdw6bi5aKsli",
+    "status": "TIMED-OUT",
+    "startedAt": "2027-01-01T14:11:19.505Z",
+    "finishedAt": "2027-01-01T14:13:19.518Z",
+    "options": {
+      "build": "1.0.9",
+      "timeoutSecs": 120,
+      "memoryMbytes": 256,
+      "maxTotalChargeUsd": 0.1,
+      "isMaxTotalChargeUsdSetByUser": true,
+      "diskMbytes": 512
+    },
+    "stats": {
+      "inputBodyLen": 372,
+      "migrationCount": 0,
+      "rebootCount": 0,
+      "restartCount": 0,
+      "durationMillis": 119852,
+      "resurrectCount": 0,
+      "runTimeSecs": 119.852,
+      "metamorph": 0,
+      "computeUnits": 0.008323055555555556,
+      "memAvgBytes": 103695107.41328245,
+      "memMaxBytes": 124088320,
+      "memCurrentBytes": 0,
+      "cpuAvgUsage": 2.7798863165446033,
+      "cpuMaxUsage": 87.79380922299431,
+      "cpuCurrentUsage": 0,
+      "netRxBytes": 679993,
+      "netTxBytes": 366495
+    },
+    "usageTotalUsd": 0.003985462896681494,
+    "output": {
+      "products": "https://api.apify.com/v2/datasets/5YaKpEIJZpxaAXr7P/items",
+      "summary": "https://api.apify.com/v2/key-value-stores/XnSCJQJP6yU5En8KP/records/RUN_SUMMARY"
+    },
+    "datasetId": "5YaKpEIJZpxaAXr7P",
+    "keyValueStoreId": "XnSCJQJP6yU5En8KP",
+    "rowCount": 0,
+    "datasetTotal": 0,
+    "summary": {
+      "status": "RUNNING",
+      "stopReason": null,
+      "requests": 18,
+      "sitemapPages": 8,
+      "products": 0,
+      "rows": 0,
+      "retries": 4,
+      "failures": [
+        {
+          "url": "https://www.tentree.com/products/e-gift-code",
+          "stage": "PRODUCT",
+          "message": "HTTP 429 after crawler retries"
+        },
+        {
+          "url": "https://www.tentree.com/products/baby-eco-hero",
+          "stage": "PRODUCT",
+          "message": "HTTP 429 after crawler retries"
+        },
+        {
+          "url": "https://www.tentree.com/products/family-tree",
+          "stage": "PRODUCT",
+          "message": "HTTP 429 after crawler retries"
+        },
+        {
+          "url": "https://www.tentree.com/products/duo-gooders",
+          "stage": "PRODUCT",
+          "message": "HTTP 429 after crawler retries"
+        }
+      ],
+      "startedAt": "2027-01-01T14:11:22.320Z",
+      "recognizedSitemaps": 7
+    },
+    "outputUrlsSanitized": true
+  },
+  {
+    "name": "final-prefill",
+    "id": "dnaU5MuFczQmOzP8c",
+    "actId": "EcVXdeCli75Lqff51",
+    "buildId": "NsEUumdw6bi5aKsli",
+    "status": "FAILED",
+    "startedAt": "2027-01-01T14:11:02.655Z",
+    "finishedAt": "2027-01-01T14:11:29.803Z",
+    "options": {
+      "build": "1.0.9",
+      "timeoutSecs": 120,
+      "memoryMbytes": 256,
+      "maxTotalChargeUsd": 0.1,
+      "isMaxTotalChargeUsdSetByUser": true,
+      "diskMbytes": 512
+    },
+    "stats": {
+      "inputBodyLen": 380,
+      "migrationCount": 0,
+      "rebootCount": 0,
+      "restartCount": 0,
+      "durationMillis": 26915,
+      "resurrectCount": 0,
+      "runTimeSecs": 26.915,
+      "metamorph": 0,
+      "computeUnits": 0.0018690972222222223,
+      "memAvgBytes": 91380995.40941136,
+      "memMaxBytes": 102416384,
+      "memCurrentBytes": 0,
+      "cpuAvgUsage": 6.750082916738026,
+      "cpuMaxUsage": 83.92157260621434,
+      "cpuCurrentUsage": 0,
+      "netRxBytes": 299725,
+      "netTxBytes": 154588
+    },
+    "usageTotalUsd": 0.0017839546215203074,
+    "output": {
+      "products": "https://api.apify.com/v2/datasets/ci0uPSsvGMl32ReID/items",
+      "summary": "https://api.apify.com/v2/key-value-stores/QP5r51rNzhB8uZdLI/records/RUN_SUMMARY"
+    },
+    "datasetId": "ci0uPSsvGMl32ReID",
+    "keyValueStoreId": "QP5r51rNzhB8uZdLI",
+    "rowCount": 3,
+    "datasetTotal": 3,
+    "summary": {
+      "status": "FAILED",
+      "stopReason": "product_limit",
+      "requests": 10,
+      "sitemapPages": 2,
+      "products": 1,
+      "rows": 3,
+      "retries": 3,
+      "failures": [
+        {
+          "url": "https://www.deathwishcoffee.com/products/valhalla-java-single-serve-pods",
+          "stage": "PRODUCT",
+          "message": "HTTP 429 after crawler retries"
+        },
+        {
+          "url": "https://www.deathwishcoffee.com/products/gift-card",
+          "stage": "PRODUCT",
+          "message": "HTTP 429 after crawler retries"
+        }
+      ],
+      "startedAt": "2027-01-01T14:11:05.502Z",
+      "recognizedSitemaps": 1,
+      "finishedAt": "2027-01-01T14:11:28.395Z",
+      "elapsedMillis": 22893
+    },
+    "outputUrlsSanitized": true
+  },
+  {
+    "name": "final-rowcap",
+    "id": "8Jhm4cALh4mDkQPIJ",
+    "actId": "EcVXdeCli75Lqff51",
+    "buildId": "NsEUumdw6bi5aKsli",
+    "status": "FAILED",
+    "startedAt": "2027-01-01T14:11:14.056Z",
+    "finishedAt": "2027-01-01T14:11:31.783Z",
+    "options": {
+      "build": "1.0.9",
+      "timeoutSecs": 120,
+      "memoryMbytes": 256,
+      "maxTotalChargeUsd": 0.1,
+      "isMaxTotalChargeUsdSetByUser": true,
+      "diskMbytes": 512
+    },
+    "stats": {
+      "inputBodyLen": 432,
+      "migrationCount": 0,
+      "rebootCount": 0,
+      "restartCount": 0,
+      "durationMillis": 17521,
+      "resurrectCount": 0,
+      "runTimeSecs": 17.521,
+      "metamorph": 0,
+      "computeUnits": 0.0012167361111111111,
+      "memAvgBytes": 89085971.7960294,
+      "memMaxBytes": 102019072,
+      "memCurrentBytes": 0,
+      "cpuAvgUsage": 9.746099798120937,
+      "cpuMaxUsage": 90.62189633375473,
+      "cpuCurrentUsage": 0,
+      "netRxBytes": 215142,
+      "netTxBytes": 108997
+    },
+    "usageTotalUsd": 0.0014220976014120714,
+    "output": {
+      "products": "https://api.apify.com/v2/datasets/J6OeR49Hk98NBdN5S/items",
+      "summary": "https://api.apify.com/v2/key-value-stores/muYVLHh9iEOCTXzLy/records/RUN_SUMMARY"
+    },
+    "datasetId": "J6OeR49Hk98NBdN5S",
+    "keyValueStoreId": "muYVLHh9iEOCTXzLy",
+    "rowCount": 1,
+    "datasetTotal": 1,
+    "summary": {
+      "status": "FAILED",
+      "stopReason": "product_limit",
+      "requests": 7,
+      "sitemapPages": 2,
+      "products": 1,
+      "rows": 1,
+      "retries": 1,
+      "failures": [
+        {
+          "url": "https://www.deathwishcoffee.com/products/valhalla-java-single-serve-pods",
+          "stage": "PRODUCT",
+          "message": "HTTP 429 after crawler retries"
+        }
+      ],
+      "startedAt": "2027-01-01T14:11:15.422Z",
+      "recognizedSitemaps": 1,
+      "finishedAt": "2027-01-01T14:11:30.155Z",
+      "elapsedMillis": 14733
+    },
+    "outputUrlsSanitized": true
+  },
+  {
+    "name": "prefill",
+    "id": "hUQQI3e5djiut6cXY",
+    "actId": "EcVXdeCli75Lqff51",
+    "buildId": "6wZqu0UrqbaHUIWXF",
+    "status": "FAILED",
+    "startedAt": "2027-01-01T14:03:04.184Z",
+    "finishedAt": "2027-01-01T14:03:34.942Z",
+    "options": {
+      "build": "1.0.8",
+      "timeoutSecs": 120,
+      "memoryMbytes": 256,
+      "maxTotalChargeUsd": 0.1,
+      "isMaxTotalChargeUsdSetByUser": true,
+      "diskMbytes": 512
+    },
+    "stats": {
+      "inputBodyLen": 371,
+      "migrationCount": 0,
+      "rebootCount": 0,
+      "restartCount": 0,
+      "durationMillis": 30593,
+      "resurrectCount": 0,
+      "runTimeSecs": 30.593,
+      "metamorph": 0,
+      "computeUnits": 0.002124513888888889,
+      "memAvgBytes": 83332760.76921012,
+      "memMaxBytes": 98504704,
+      "memCurrentBytes": 0,
+      "cpuAvgUsage": 4.694943986018776,
+      "cpuMaxUsage": 58.40645649800798,
+      "cpuCurrentUsage": 0,
+      "netRxBytes": 102452,
+      "netTxBytes": 56194
+    },
+    "usageTotalUsd": 0.0009687508231268989,
+    "output": {
+      "products": "https://api.apify.com/v2/datasets/c8ZqfvFl6OSPYfBAx/items",
+      "summary": "https://api.apify.com/v2/key-value-stores/afnkh2HqhBg8CD4kH/records/RUN_SUMMARY"
+    },
+    "datasetId": "c8ZqfvFl6OSPYfBAx",
+    "keyValueStoreId": "afnkh2HqhBg8CD4kH",
+    "rowCount": 0,
+    "datasetTotal": 0,
+    "summary": {
+      "status": "FAILED",
+      "stopReason": "exhausted",
+      "requests": 2,
+      "sitemapPages": 0,
+      "products": 0,
+      "rows": 0,
+      "retries": 1,
+      "failures": [
+        {
+          "url": "https://smylelabs.com/",
+          "stage": "ROBOTS",
+          "message": "robots.txt does not identify Shopify; disable checkForBanner only for a known Shopify store"
+        }
+      ],
+      "startedAt": "2027-01-01T14:03:09.246Z",
+      "finishedAt": "2027-01-01T14:03:33.033Z",
+      "elapsedMillis": 23787
+    },
+    "outputUrlsSanitized": true
+  },
+  {
+    "name": "release-budget",
+    "id": "OOJWyKAF9UEvzOcnK",
+    "actId": "EcVXdeCli75Lqff51",
+    "buildId": "8IA4hWbwQSNnUj2Mw",
+    "status": "FAILED",
+    "startedAt": "2027-01-01T14:14:55.035Z",
+    "finishedAt": "2027-01-01T14:15:00.309Z",
+    "options": {
+      "build": "1.0.10",
+      "timeoutSecs": 120,
+      "memoryMbytes": 256,
+      "maxTotalChargeUsd": 0.1,
+      "isMaxTotalChargeUsdSetByUser": true,
+      "diskMbytes": 512
+    },
+    "stats": {
+      "inputBodyLen": 405,
+      "migrationCount": 0,
+      "rebootCount": 0,
+      "restartCount": 0,
+      "durationMillis": 5122,
+      "resurrectCount": 0,
+      "runTimeSecs": 5.122,
+      "metamorph": 0,
+      "computeUnits": 0.00035569444444444445,
+      "memAvgBytes": 53772655.25182325,
+      "memMaxBytes": 97300480,
+      "memCurrentBytes": 0,
+      "cpuAvgUsage": 23.785620359751174,
+      "cpuMaxUsage": 51.87848484520969,
+      "cpuCurrentUsage": 0,
+      "netRxBytes": 53660,
+      "netTxBytes": 26136
+    },
+    "usageTotalUsd": 0.0006187711942427687,
+    "output": {
+      "products": "https://api.apify.com/v2/datasets/mH9xrboknaVpypqSB/items",
+      "summary": "https://api.apify.com/v2/key-value-stores/7igxhUXvMJ4dyx4lg/records/RUN_SUMMARY"
+    },
+    "datasetId": "mH9xrboknaVpypqSB",
+    "keyValueStoreId": "7igxhUXvMJ4dyx4lg",
+    "rowCount": 0,
+    "datasetTotal": 0,
+    "summary": {
+      "status": "FAILED",
+      "stopReason": "request_budget",
+      "requests": 1,
+      "sitemapPages": 0,
+      "products": 0,
+      "rows": 0,
+      "retries": 0,
+      "failures": [],
+      "startedAt": "2027-01-01T14:14:58.713Z",
+      "finishedAt": "2027-01-01T14:14:59.938Z",
+      "elapsedMillis": 1225
+    },
+    "outputUrlsSanitized": true
+  },
+  {
+    "name": "release-empty",
+    "id": "82EUFLhijfUJQ0DYO",
+    "actId": "EcVXdeCli75Lqff51",
+    "buildId": "8IA4hWbwQSNnUj2Mw",
+    "status": "FAILED",
+    "startedAt": "2027-01-01T14:14:43.927Z",
+    "finishedAt": "2027-01-01T14:14:47.815Z",
+    "options": {
+      "build": "1.0.10",
+      "timeoutSecs": 120,
+      "memoryMbytes": 256,
+      "maxTotalChargeUsd": 0.1,
+      "isMaxTotalChargeUsdSetByUser": true,
+      "diskMbytes": 512
+    },
+    "stats": {
+      "inputBodyLen": 406,
+      "migrationCount": 0,
+      "rebootCount": 0,
+      "restartCount": 0,
+      "durationMillis": 3718,
+      "resurrectCount": 0,
+      "runTimeSecs": 3.718,
+      "metamorph": 0,
+      "computeUnits": 0.00025819444444444447,
+      "memAvgBytes": 81110429.27104834,
+      "memMaxBytes": 95838208,
+      "memCurrentBytes": 0,
+      "cpuAvgUsage": 29.03501035975063,
+      "cpuMaxUsage": 80.95414880712195,
+      "cpuCurrentUsage": 0,
+      "netRxBytes": 89931,
+      "netTxBytes": 44876
+    },
+    "usageTotalUsd": 0.0006376428224080138,
+    "output": {
+      "products": "https://api.apify.com/v2/datasets/qDPgJWX18k34tQkW7/items",
+      "summary": "https://api.apify.com/v2/key-value-stores/tbXgZeqT9P0U56fdB/records/RUN_SUMMARY"
+    },
+    "datasetId": "qDPgJWX18k34tQkW7",
+    "keyValueStoreId": "tbXgZeqT9P0U56fdB",
+    "rowCount": 0,
+    "datasetTotal": 0,
+    "summary": {
+      "status": "FAILED",
+      "stopReason": "source_failures",
+      "requests": 3,
+      "sitemapPages": 0,
+      "products": 0,
+      "rows": 0,
+      "retries": 1,
+      "failures": [
+        {
+          "url": "https://www.deathwishcoffee.com/products/death-wish-coffee",
+          "stage": "PRODUCT",
+          "message": "HTTP 429 after crawler retries"
+        }
+      ],
+      "startedAt": "2027-01-01T14:14:45.651Z",
+      "finishedAt": "2027-01-01T14:14:47.412Z",
+      "elapsedMillis": 1761
+    },
+    "outputUrlsSanitized": true
+  },
+  {
+    "name": "release-missing",
+    "id": "HYVTTfraXEOyCLCfN",
+    "actId": "EcVXdeCli75Lqff51",
+    "buildId": "8IA4hWbwQSNnUj2Mw",
+    "status": "FAILED",
+    "startedAt": "2027-01-01T14:15:00.988Z",
+    "finishedAt": "2027-01-01T14:15:05.428Z",
+    "options": {
+      "build": "1.0.10",
+      "timeoutSecs": 120,
+      "memoryMbytes": 256,
+      "maxTotalChargeUsd": 0.1,
+      "isMaxTotalChargeUsdSetByUser": true,
+      "diskMbytes": 512
+    },
+    "stats": {
+      "inputBodyLen": 425,
+      "migrationCount": 0,
+      "rebootCount": 0,
+      "restartCount": 0,
+      "durationMillis": 4253,
+      "resurrectCount": 0,
+      "runTimeSecs": 4.253,
+      "metamorph": 0,
+      "computeUnits": 0.00029534722222222223,
+      "memAvgBytes": 57957313.5081571,
+      "memMaxBytes": 98078720,
+      "memCurrentBytes": 0,
+      "cpuAvgUsage": 34.69211093407495,
+      "cpuMaxUsage": 91.88296675191816,
+      "cpuCurrentUsage": 0,
+      "netRxBytes": 42073,
+      "netTxBytes": 20208
+    },
+    "usageTotalUsd": 0.0006061147371795443,
+    "output": {
+      "products": "https://api.apify.com/v2/datasets/AScdVICiH5dNtDGbg/items",
+      "summary": "https://api.apify.com/v2/key-value-stores/A4XS0yOmoaH58niOg/records/RUN_SUMMARY"
+    },
+    "datasetId": "AScdVICiH5dNtDGbg",
+    "keyValueStoreId": "A4XS0yOmoaH58niOg",
+    "rowCount": 0,
+    "datasetTotal": 0,
+    "summary": {
+      "status": "FAILED",
+      "stopReason": "source_failures",
+      "requests": 2,
+      "sitemapPages": 0,
+      "products": 0,
+      "rows": 0,
+      "retries": 0,
+      "failures": [
+        {
+          "url": "https://www.deathwishcoffee.com/products/codex-audit-missing-product-20270101",
+          "stage": "PRODUCT",
+          "message": "HTTP 429 after crawler retries"
+        }
+      ],
+      "startedAt": "2027-01-01T14:15:03.600Z",
+      "finishedAt": "2027-01-01T14:15:04.980Z",
+      "elapsedMillis": 1380
+    },
+    "outputUrlsSanitized": true
+  },
+  {
+    "name": "release-prefill",
+    "id": "Bh6PfRdUuEV7aLzZd",
+    "actId": "EcVXdeCli75Lqff51",
+    "buildId": "8IA4hWbwQSNnUj2Mw",
+    "status": "FAILED",
+    "startedAt": "2027-01-01T14:14:37.001Z",
+    "finishedAt": "2027-01-01T14:14:42.815Z",
+    "options": {
+      "build": "1.0.10",
+      "timeoutSecs": 120,
+      "memoryMbytes": 256,
+      "maxTotalChargeUsd": 0.1,
+      "isMaxTotalChargeUsdSetByUser": true,
+      "diskMbytes": 512
+    },
+    "stats": {
+      "inputBodyLen": 406,
+      "migrationCount": 0,
+      "rebootCount": 0,
+      "restartCount": 0,
+      "durationMillis": 5672,
+      "resurrectCount": 0,
+      "runTimeSecs": 5.672,
+      "metamorph": 0,
+      "computeUnits": 0.0003938888888888889,
+      "memAvgBytes": 75929640.38723557,
+      "memMaxBytes": 96153600,
+      "memCurrentBytes": 0,
+      "cpuAvgUsage": 18.937720909175834,
+      "cpuMaxUsage": 76.70865708931917,
+      "cpuCurrentUsage": 0,
+      "netRxBytes": 91443,
+      "netTxBytes": 45395
+    },
+    "usageTotalUsd": 0.0006648794536011086,
+    "output": {
+      "products": "https://api.apify.com/v2/datasets/zWGFdmgqrcIAdOdYz/items",
+      "summary": "https://api.apify.com/v2/key-value-stores/7ZSWktOEWqiILiTKS/records/RUN_SUMMARY"
+    },
+    "datasetId": "zWGFdmgqrcIAdOdYz",
+    "keyValueStoreId": "7ZSWktOEWqiILiTKS",
+    "rowCount": 0,
+    "datasetTotal": 0,
+    "summary": {
+      "status": "FAILED",
+      "stopReason": "source_failures",
+      "requests": 3,
+      "sitemapPages": 0,
+      "products": 0,
+      "rows": 0,
+      "retries": 1,
+      "failures": [
+        {
+          "url": "https://www.deathwishcoffee.com/products/death-wish-coffee",
+          "stage": "PRODUCT",
+          "message": "HTTP 429 after crawler retries"
+        }
+      ],
+      "startedAt": "2027-01-01T14:14:39.595Z",
+      "finishedAt": "2027-01-01T14:14:42.441Z",
+      "elapsedMillis": 2846
+    },
+    "outputUrlsSanitized": true
+  },
+  {
+    "name": "release-rowcap",
+    "id": "Bx7TBleoMhvvNzHy9",
+    "actId": "EcVXdeCli75Lqff51",
+    "buildId": "8IA4hWbwQSNnUj2Mw",
+    "status": "SUCCEEDED",
+    "startedAt": "2027-01-01T14:14:48.445Z",
+    "finishedAt": "2027-01-01T14:14:54.119Z",
+    "options": {
+      "build": "1.0.10",
+      "timeoutSecs": 120,
+      "memoryMbytes": 256,
+      "maxTotalChargeUsd": 0.1,
+      "isMaxTotalChargeUsdSetByUser": true,
+      "diskMbytes": 512
+    },
+    "stats": {
+      "inputBodyLen": 458,
+      "migrationCount": 0,
+      "rebootCount": 0,
+      "restartCount": 0,
+      "durationMillis": 5535,
+      "resurrectCount": 0,
+      "runTimeSecs": 5.535,
+      "metamorph": 0,
+      "computeUnits": 0.000384375,
+      "memAvgBytes": 70333503.2712339,
+      "memMaxBytes": 100134912,
+      "memCurrentBytes": 0,
+      "cpuAvgUsage": 21.88368204197693,
+      "cpuMaxUsage": 85.83590651205533,
+      "cpuCurrentUsage": 0,
+      "netRxBytes": 77207,
+      "netTxBytes": 37120
+    },
+    "usageTotalUsd": 0.000632034961387515,
+    "output": {
+      "products": "https://api.apify.com/v2/datasets/xKLVqtgN1YOcNar9q/items",
+      "summary": "https://api.apify.com/v2/key-value-stores/QcPGRLksRJ9Ias4Bj/records/RUN_SUMMARY"
+    },
+    "datasetId": "xKLVqtgN1YOcNar9q",
+    "keyValueStoreId": "QcPGRLksRJ9Ias4Bj",
+    "rowCount": 1,
+    "datasetTotal": 1,
+    "summary": {
+      "status": "SUCCEEDED",
+      "stopReason": "row_limit",
+      "requests": 2,
+      "sitemapPages": 0,
+      "products": 1,
+      "rows": 1,
+      "retries": 0,
+      "failures": [],
+      "startedAt": "2027-01-01T14:14:51.094Z",
+      "finishedAt": "2027-01-01T14:14:53.695Z",
+      "elapsedMillis": 2601
+    },
+    "outputUrlsSanitized": true
+  },
+  {
+    "name": "verified-abort",
+    "id": "zLWfsOdjfjJSCE0nI",
+    "actId": "EcVXdeCli75Lqff51",
+    "buildId": "pF5YkQxq8lFrbWvrx",
+    "status": "ABORTED",
+    "startedAt": "2027-01-01T14:19:16.028Z",
+    "finishedAt": "2027-01-01T14:19:50.061Z",
+    "options": {
+      "build": "1.0.11",
+      "timeoutSecs": 120,
+      "memoryMbytes": 256,
+      "maxTotalChargeUsd": 0.1,
+      "isMaxTotalChargeUsdSetByUser": true,
+      "diskMbytes": 512
+    },
+    "stats": {
+      "inputBodyLen": 374,
+      "migrationCount": 0,
+      "rebootCount": 0,
+      "restartCount": 0,
+      "durationMillis": 33877,
+      "resurrectCount": 0,
+      "runTimeSecs": 33.877,
+      "metamorph": 0,
+      "computeUnits": 0.0023525694444444445,
+      "memAvgBytes": 88859512.60086815,
+      "memMaxBytes": 101654528,
+      "memCurrentBytes": 0,
+      "cpuAvgUsage": 4.004624094807198,
+      "cpuMaxUsage": 58.81968533298806,
+      "cpuCurrentUsage": 0,
+      "netRxBytes": 79617,
+      "netTxBytes": 41231
+    },
+    "usageTotalUsd": 0.001226875900708967,
+    "output": {
+      "products": "https://api.apify.com/v2/datasets/0WWKX44bKXvEqclgK/items",
+      "summary": "https://api.apify.com/v2/key-value-stores/488d6vuwpEBfd22mS/records/RUN_SUMMARY"
+    },
+    "datasetId": "0WWKX44bKXvEqclgK",
+    "keyValueStoreId": "488d6vuwpEBfd22mS",
+    "rowCount": 0,
+    "datasetTotal": 0,
+    "summary": {
+      "status": "ABORTED",
+      "stopReason": "cancelled",
+      "requests": 1,
+      "sitemapPages": 0,
+      "products": 0,
+      "rows": 0,
+      "retries": 0,
+      "failures": [],
+      "startedAt": "2027-01-01T14:19:18.644Z",
+      "finishedAt": "2027-01-01T14:19:20.453Z",
+      "elapsedMillis": 1809
+    },
+    "outputUrlsSanitized": true
+  },
+  {
+    "name": "verified-budget",
+    "id": "d5bUwEYYHMv93lyOQ",
+    "actId": "EcVXdeCli75Lqff51",
+    "buildId": "pF5YkQxq8lFrbWvrx",
+    "status": "FAILED",
+    "startedAt": "2027-01-01T14:18:47.015Z",
+    "finishedAt": "2027-01-01T14:18:51.123Z",
+    "options": {
+      "build": "1.0.11",
+      "timeoutSecs": 120,
+      "memoryMbytes": 256,
+      "maxTotalChargeUsd": 0.1,
+      "isMaxTotalChargeUsdSetByUser": true,
+      "diskMbytes": 512
+    },
+    "stats": {
+      "inputBodyLen": 405,
+      "migrationCount": 0,
+      "rebootCount": 0,
+      "restartCount": 0,
+      "durationMillis": 3915,
+      "resurrectCount": 0,
+      "runTimeSecs": 3.915,
+      "metamorph": 0,
+      "computeUnits": 0.000271875,
+      "memAvgBytes": 57292143.02616877,
+      "memMaxBytes": 95117312,
+      "memCurrentBytes": 0,
+      "cpuAvgUsage": 32.41929804239834,
+      "cpuMaxUsage": 89.25883544303798,
+      "cpuCurrentUsage": 0,
+      "netRxBytes": 50545,
+      "netTxBytes": 24190
+    },
+    "usageTotalUsd": 0.0006016501431465148,
+    "output": {
+      "products": "https://api.apify.com/v2/datasets/7uLGnwinO8bhdAWlV/items",
+      "summary": "https://api.apify.com/v2/key-value-stores/hqkPseCaWY9FQfzJN/records/RUN_SUMMARY"
+    },
+    "datasetId": "7uLGnwinO8bhdAWlV",
+    "keyValueStoreId": "hqkPseCaWY9FQfzJN",
+    "rowCount": 0,
+    "datasetTotal": 0,
+    "summary": {
+      "status": "FAILED",
+      "stopReason": "request_budget",
+      "requests": 1,
+      "sitemapPages": 0,
+      "products": 0,
+      "rows": 0,
+      "retries": 0,
+      "failures": [],
+      "startedAt": "2027-01-01T14:18:49.615Z",
+      "finishedAt": "2027-01-01T14:18:50.773Z",
+      "elapsedMillis": 1158
+    },
+    "outputUrlsSanitized": true
+  },
+  {
+    "name": "verified-empty",
+    "id": "J0Vlmpxv8pCXrttqB",
+    "actId": "EcVXdeCli75Lqff51",
+    "buildId": "pF5YkQxq8lFrbWvrx",
+    "status": "FAILED",
+    "startedAt": "2027-01-01T14:18:35.733Z",
+    "finishedAt": "2027-01-01T14:18:40.409Z",
+    "options": {
+      "build": "1.0.11",
+      "timeoutSecs": 120,
+      "memoryMbytes": 256,
+      "maxTotalChargeUsd": 0.1,
+      "isMaxTotalChargeUsdSetByUser": true,
+      "diskMbytes": 512
+    },
+    "stats": {
+      "inputBodyLen": 406,
+      "migrationCount": 0,
+      "rebootCount": 0,
+      "restartCount": 0,
+      "durationMillis": 4459,
+      "resurrectCount": 0,
+      "runTimeSecs": 4.459,
+      "metamorph": 0,
+      "computeUnits": 0.0003096527777777778,
+      "memAvgBytes": 57804695.78502001,
+      "memMaxBytes": 101945344,
+      "memCurrentBytes": 0,
+      "cpuAvgUsage": 29.01178551778785,
+      "cpuMaxUsage": 85.37283449587825,
+      "cpuCurrentUsage": 0,
+      "netRxBytes": 37733,
+      "netTxBytes": 18054
+    },
+    "usageTotalUsd": 0.0006089582928601239,
+    "output": {
+      "products": "https://api.apify.com/v2/datasets/jeezGlEZSMOoEjFlw/items",
+      "summary": "https://api.apify.com/v2/key-value-stores/KD4dwsMqwynKNJioU/records/RUN_SUMMARY"
+    },
+    "datasetId": "jeezGlEZSMOoEjFlw",
+    "keyValueStoreId": "KD4dwsMqwynKNJioU",
+    "rowCount": 0,
+    "datasetTotal": 0,
+    "summary": {
+      "status": "FAILED",
+      "stopReason": "rate_limited",
+      "requests": 2,
+      "sitemapPages": 0,
+      "products": 0,
+      "rows": 0,
+      "retries": 0,
+      "failures": [
+        {
+          "url": "https://www.deathwishcoffee.com/products/death-wish-coffee",
+          "stage": "PRODUCT",
+          "message": "HTTP 429; Retry-After exceeds the 15-second retry wait limit. Retry the run later."
+        }
+      ],
+      "startedAt": "2027-01-01T14:18:38.679Z",
+      "finishedAt": "2027-01-01T14:18:40.097Z",
+      "elapsedMillis": 1418
+    },
+    "outputUrlsSanitized": true
+  },
+  {
+    "name": "verified-missing",
+    "id": "G2iHXXuGd7m9yB4Rr",
+    "actId": "EcVXdeCli75Lqff51",
+    "buildId": "pF5YkQxq8lFrbWvrx",
+    "status": "FAILED",
+    "startedAt": "2027-01-01T14:18:51.779Z",
+    "finishedAt": "2027-01-01T14:18:54.671Z",
+    "options": {
+      "build": "1.0.11",
+      "timeoutSecs": 120,
+      "memoryMbytes": 256,
+      "maxTotalChargeUsd": 0.1,
+      "isMaxTotalChargeUsdSetByUser": true,
+      "diskMbytes": 512
+    },
+    "stats": {
+      "inputBodyLen": 425,
+      "migrationCount": 0,
+      "rebootCount": 0,
+      "restartCount": 0,
+      "durationMillis": 2738,
+      "resurrectCount": 0,
+      "runTimeSecs": 2.738,
+      "metamorph": 0,
+      "computeUnits": 0.0001901388888888889,
+      "memAvgBytes": 86844839.38906462,
+      "memMaxBytes": 95043584,
+      "memCurrentBytes": 0,
+      "cpuAvgUsage": 45.5361618178888,
+      "cpuMaxUsage": 82.82375079465989,
+      "cpuCurrentUsage": 0,
+      "netRxBytes": 56589,
+      "netTxBytes": 25928
+    },
+    "usageTotalUsd": 0.0005859911217408047,
+    "output": {
+      "products": "https://api.apify.com/v2/datasets/I4ES8NidbdYvQ4HMU/items",
+      "summary": "https://api.apify.com/v2/key-value-stores/82Up8ukWCiR67RfTl/records/RUN_SUMMARY"
+    },
+    "datasetId": "I4ES8NidbdYvQ4HMU",
+    "keyValueStoreId": "82Up8ukWCiR67RfTl",
+    "rowCount": 0,
+    "datasetTotal": 0,
+    "summary": {
+      "status": "FAILED",
+      "stopReason": "rate_limited",
+      "requests": 2,
+      "sitemapPages": 0,
+      "products": 0,
+      "rows": 0,
+      "retries": 0,
+      "failures": [
+        {
+          "url": "https://www.deathwishcoffee.com/products/codex-audit-missing-product-20270101",
+          "stage": "PRODUCT",
+          "message": "HTTP 429; Retry-After exceeds the 15-second retry wait limit. Retry the run later."
+        }
+      ],
+      "startedAt": "2027-01-01T14:18:53.007Z",
+      "finishedAt": "2027-01-01T14:18:54.271Z",
+      "elapsedMillis": 1264
+    },
+    "outputUrlsSanitized": true
+  },
+  {
+    "name": "verified-prefill",
+    "id": "QKMxZ75aQTUqF8fGl",
+    "actId": "EcVXdeCli75Lqff51",
+    "buildId": "pF5YkQxq8lFrbWvrx",
+    "status": "FAILED",
+    "startedAt": "2027-01-01T14:18:26.429Z",
+    "finishedAt": "2027-01-01T14:18:34.599Z",
+    "options": {
+      "build": "1.0.11",
+      "timeoutSecs": 120,
+      "memoryMbytes": 256,
+      "maxTotalChargeUsd": 0.1,
+      "isMaxTotalChargeUsdSetByUser": true,
+      "diskMbytes": 512
+    },
+    "stats": {
+      "inputBodyLen": 406,
+      "migrationCount": 0,
+      "rebootCount": 0,
+      "restartCount": 0,
+      "durationMillis": 7994,
+      "resurrectCount": 0,
+      "runTimeSecs": 7.994,
+      "metamorph": 0,
+      "computeUnits": 0.0005551388888888889,
+      "memAvgBytes": 54823173.90964453,
+      "memMaxBytes": 98869248,
+      "memCurrentBytes": 0,
+      "cpuAvgUsage": 16.962737560289245,
+      "cpuMaxUsage": 36.72536030573485,
+      "cpuCurrentUsage": 0,
+      "netRxBytes": 52538,
+      "netTxBytes": 25485
+    },
+    "usageTotalUsd": 0.0006591861872540579,
+    "output": {
+      "products": "https://api.apify.com/v2/datasets/rdYy4Bks8Ws50I0kK/items",
+      "summary": "https://api.apify.com/v2/key-value-stores/G2XTb1ATsV4HHJQU2/records/RUN_SUMMARY"
+    },
+    "datasetId": "rdYy4Bks8Ws50I0kK",
+    "keyValueStoreId": "G2XTb1ATsV4HHJQU2",
+    "rowCount": 0,
+    "datasetTotal": 0,
+    "summary": {
+      "status": "FAILED",
+      "stopReason": "rate_limited",
+      "requests": 2,
+      "sitemapPages": 0,
+      "products": 0,
+      "rows": 0,
+      "retries": 0,
+      "failures": [
+        {
+          "url": "https://www.deathwishcoffee.com/products/death-wish-coffee",
+          "stage": "PRODUCT",
+          "message": "HTTP 429; Retry-After exceeds the 15-second retry wait limit. Retry the run later."
+        }
+      ],
+      "startedAt": "2027-01-01T14:18:31.828Z",
+      "finishedAt": "2027-01-01T14:18:34.025Z",
+      "elapsedMillis": 2197
+    },
+    "outputUrlsSanitized": true
+  },
+  {
+    "name": "verified-rowcap",
+    "id": "fOYywTaY5esBKV1jG",
+    "actId": "EcVXdeCli75Lqff51",
+    "buildId": "pF5YkQxq8lFrbWvrx",
+    "status": "FAILED",
+    "startedAt": "2027-01-01T14:18:41.043Z",
+    "finishedAt": "2027-01-01T14:18:46.374Z",
+    "options": {
+      "build": "1.0.11",
+      "timeoutSecs": 120,
+      "memoryMbytes": 256,
+      "maxTotalChargeUsd": 0.1,
+      "isMaxTotalChargeUsdSetByUser": true,
+      "diskMbytes": 512
+    },
+    "stats": {
+      "inputBodyLen": 458,
+      "migrationCount": 0,
+      "rebootCount": 0,
+      "restartCount": 0,
+      "durationMillis": 5161,
+      "resurrectCount": 0,
+      "runTimeSecs": 5.161,
+      "metamorph": 0,
+      "computeUnits": 0.0003584027777777778,
+      "memAvgBytes": 59208376.78891343,
+      "memMaxBytes": 94769152,
+      "memCurrentBytes": 0,
+      "cpuAvgUsage": 22.371600779249704,
+      "cpuMaxUsage": 87.84467004518753,
+      "cpuCurrentUsage": 0,
+      "netRxBytes": 66613,
+      "netTxBytes": 33449
+    },
+    "usageTotalUsd": 0.0006210369718256925,
+    "output": {
+      "products": "https://api.apify.com/v2/datasets/svl3vdCWxjEN7ecl4/items",
+      "summary": "https://api.apify.com/v2/key-value-stores/Y5ACuV5qvUyJX8y2h/records/RUN_SUMMARY"
+    },
+    "datasetId": "svl3vdCWxjEN7ecl4",
+    "keyValueStoreId": "Y5ACuV5qvUyJX8y2h",
+    "rowCount": 0,
+    "datasetTotal": 0,
+    "summary": {
+      "status": "FAILED",
+      "stopReason": "rate_limited",
+      "requests": 2,
+      "sitemapPages": 0,
+      "products": 0,
+      "rows": 0,
+      "retries": 0,
+      "failures": [
+        {
+          "url": "https://www.deathwishcoffee.com/products/death-wish-coffee",
+          "stage": "PRODUCT",
+          "message": "HTTP 429; Retry-After exceeds the 15-second retry wait limit. Retry the run later."
+        }
+      ],
+      "startedAt": "2027-01-01T14:18:44.210Z",
+      "finishedAt": "2027-01-01T14:18:45.919Z",
+      "elapsedMillis": 1710
+    },
+    "outputUrlsSanitized": true
+  }
+]

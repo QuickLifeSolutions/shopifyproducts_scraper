@@ -1,0 +1,19 @@
+{
+  "status": "FAILED",
+  "stopReason": "source_failures",
+  "requests": 2,
+  "sitemapPages": 0,
+  "products": 0,
+  "rows": 0,
+  "retries": 0,
+  "failures": [
+    {
+      "url": "https://www.deathwishcoffee.com/products/codex-audit-missing-product-20270101",
+      "stage": "PRODUCT",
+      "message": "HTTP 429 after crawler retries"
+    }
+  ],
+  "startedAt": "2027-01-01T14:15:03.600Z",
+  "finishedAt": "2027-01-01T14:15:04.980Z",
+  "elapsedMillis": 1380
+}

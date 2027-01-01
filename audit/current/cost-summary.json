@@ -1,0 +1,9 @@
+{
+  "observedAt": "2027-01-01T14:21:46.068Z",
+  "runs": 21,
+  "builds": 4,
+  "runUsageUsd": 0.02725814796176056,
+  "buildUsageUsd": 0.008695111111111112,
+  "totalObservedUsd": 0.03595325907287167,
+  "note": "Latest reported usage, not a guarantee of settled invoice totals. No paid competitor or production runs. Storage/API usage may accrue separately."
+}

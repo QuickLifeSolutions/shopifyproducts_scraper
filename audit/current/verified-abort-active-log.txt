@@ -1,0 +1,12 @@
+2027-01-01T14:19:16.207Z ACTOR: Pulling container image of build pF5YkQxq8lFrbWvrx from registry.
+2027-01-01T14:19:16.210Z ACTOR: Creating container.
+2027-01-01T14:19:16.299Z ACTOR: Starting container.
+2027-01-01T14:19:16.300Z ACTOR: Running under "LIMITED_PERMISSIONS".
+2027-01-01T14:19:17.089Z 
+2027-01-01T14:19:17.090Z > actor-shopify-scraper@1.0.0 start
+2027-01-01T14:19:17.090Z > node main.js
+2027-01-01T14:19:17.092Z 
+2027-01-01T14:19:18.290Z INFO  System info {"apifyVersion":"3.8.0","apifyClientVersion":"2.26.2","crawleeVersion":"3.18.4","osType":"Linux","nodeVersion":"v24.24.0"}
+2027-01-01T14:19:18.481Z INFO  Starting Shopify HTTP scraper {"proxyMode":"Apify","groups":[],"country":null}
+2027-01-01T14:19:19.002Z INFO  CheerioCrawler: Starting the crawler.
+2027-01-01T14:19:19.169Z INFO  Fetching public resource {"url":"https://www.tentree.com/robots.txt","attempt":1,"requests":1}

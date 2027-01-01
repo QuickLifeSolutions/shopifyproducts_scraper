@@ -1,0 +1,22 @@
+{
+  "startUrls": [
+    {
+      "url": "https://www.tentree.com/"
+    }
+  ],
+  "maxRequestsPerCrawl": 2,
+  "maxItems": 7,
+  "maxTotalRequests": 25,
+  "maxSitemapPages": 10,
+  "maxConcurrency": 2,
+  "maxRequestRetries": 1,
+  "proxyConfig": {
+    "useApifyProxy": true
+  },
+  "checkForBanner": true,
+  "fetchHtml": false,
+  "debugLog": false,
+  "customData": {},
+  "extendOutputFunction": "async ({ item }) => item",
+  "extendScraperFunction": "async () => {}"
+}

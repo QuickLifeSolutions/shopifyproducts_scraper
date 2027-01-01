@@ -1,0 +1,19 @@
+{
+  "status": "FAILED",
+  "stopReason": "rate_limited",
+  "requests": 2,
+  "sitemapPages": 0,
+  "products": 0,
+  "rows": 0,
+  "retries": 0,
+  "failures": [
+    {
+      "url": "https://www.deathwishcoffee.com/products/death-wish-coffee",
+      "stage": "PRODUCT",
+      "message": "HTTP 429; Retry-After exceeds the 15-second retry wait limit. Retry the run later."
+    }
+  ],
+  "startedAt": "2027-01-01T14:18:38.679Z",
+  "finishedAt": "2027-01-01T14:18:40.097Z",
+  "elapsedMillis": 1418
+}

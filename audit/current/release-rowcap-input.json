@@ -1,0 +1,22 @@
+{
+  "startUrls": [
+    {
+      "url": "https://www.deathwishcoffee.com/products/death-wish-coffee"
+    }
+  ],
+  "maxRequestsPerCrawl": 1,
+  "proxyConfig": {
+    "useApifyProxy": true
+  },
+  "checkForBanner": true,
+  "extendOutputFunction": "({item,product}) => ({...item,source_variant_count:product.variants.length})",
+  "extendScraperFunction": "async () => {}",
+  "customData": {},
+  "fetchHtml": false,
+  "maxConcurrency": 1,
+  "maxRequestRetries": 1,
+  "debugLog": false,
+  "maxItems": 1,
+  "maxTotalRequests": 20,
+  "maxSitemapPages": 10
+}

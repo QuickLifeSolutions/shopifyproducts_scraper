@@ -19,5 +19,6 @@ jobs:
       - run: npm run lint
       - run: npm run validate
       - run: node scripts/verify-evidence.mjs
+      - run: node scripts/verify-current-evidence.mjs
       - run: npx --yes apify-cli@1.11.0 validate-schema
       - run: npm audit --audit-level=moderate

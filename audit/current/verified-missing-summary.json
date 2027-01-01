@@ -1,0 +1,19 @@
+{
+  "status": "FAILED",
+  "stopReason": "rate_limited",
+  "requests": 2,
+  "sitemapPages": 0,
+  "products": 0,
+  "rows": 0,
+  "retries": 0,
+  "failures": [
+    {
+      "url": "https://www.deathwishcoffee.com/products/codex-audit-missing-product-20270101",
+      "stage": "PRODUCT",
+      "message": "HTTP 429; Retry-After exceeds the 15-second retry wait limit. Retry the run later."
+    }
+  ],
+  "startedAt": "2027-01-01T14:18:53.007Z",
+  "finishedAt": "2027-01-01T14:18:54.271Z",
+  "elapsedMillis": 1264
+}

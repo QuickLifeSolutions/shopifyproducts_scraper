@@ -1,0 +1,9 @@
+{
+  "status": "FAILED",
+  "stopReason": "proxy_error",
+  "failures": [
+    {
+      "message": "Proxy initialization failed; verify proxy credentials, access and selected groups."
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "url": "https://www.deathwishcoffee.com/products/gift-card",
+    "id": "179754517",
+    "variant_id": "411724869",
+    "title": "Death Wish Coffee Digital Gift Card",
+    "color": null,
+    "size": null,
+    "material": null,
+    "display_name": null,
+    "description": "Give the gift they really want.\nBuy a virtual gift card from our website and spread the caffeinated cheer for birthdays, holidays and more. There’s no waiting, no guessing and no hassle. We’ll immediately send you a code, so you can choose to print it out or write it in a card.\n*Not eligible for discounts or promotions.",
+    "sku": "GIFT25",
+    "availability": "out of stock",
+    "price": 25,
+    "currency": "USD",
+    "product_type": "Gift Card",
+    "brand": "Death Wish Coffee Company",
+    "images_urls": [
+      "https://cdn.shopify.com/s/files/1/0271/7209/products/MicrosoftTeams-image_2.jpg?v=1639423338",
+      "https://cdn.shopify.com/s/files/1/0271/7209/products/MicrosoftTeams-image.jpg?v=1639423338",
+      "https://cdn.shopify.com/s/files/1/0271/7209/products/MicrosoftTeams-image_1.jpg?v=1639423338"
+    ],
+    "video_urls": [],
+    "created_at": "2013-11-20T14:16:52.000Z",
+    "updated_at": "2027-01-01T14:11:26.000Z",
+    "published_at": "2026-12-01T17:48:14.000Z",
+    "additional": {
+      "amount": "$25",
+      "variant_attributes": "Amount: $25",
+      "variant_title": "$25",
+      "scraped_at": "2027-01-01T14:11:28.375Z",
+      "barcode": "GIFT25",
+      "taxcode": null,
+      "stock_count": -2302,
+      "tags": [
+        "Gifting",
+        "Merch"
+      ],
+      "weight": "0 lb",
+      "requires_shipping": false
+    },
+    "source_variant_count": 3
+  }
+]

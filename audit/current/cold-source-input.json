@@ -1,0 +1,22 @@
+{
+  "startUrls": [
+    {
+      "url": "https://artisaire.com/products/antique-silver-sealing-wax-beads"
+    }
+  ],
+  "maxRequestsPerCrawl": 1,
+  "maxItems": 3,
+  "maxTotalRequests": 20,
+  "maxSitemapPages": 10,
+  "maxConcurrency": 1,
+  "maxRequestRetries": 3,
+  "proxyConfig": {
+    "useApifyProxy": true
+  },
+  "checkForBanner": true,
+  "fetchHtml": false,
+  "debugLog": false,
+  "customData": {},
+  "extendOutputFunction": "async ({ item }) => item",
+  "extendScraperFunction": "async () => {}"
+}
