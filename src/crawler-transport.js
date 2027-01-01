@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { Transform } from 'node:stream';
+import { setTimeout as delay } from 'node:timers/promises';
 import { CheerioCrawler, GotScrapingHttpClient, NonRetryableError, RequestQueue } from '@crawlee/cheerio';
 import { assertPublic } from './fns.js';
 
@@ -29,6 +30,7 @@ export async function createCrawlerTransport({ input, proxyConfiguration, config
     // scraper checkpoint, so an old unresolved transport queue is never replayed.
     const requestQueue = await RequestQueue.open(`http-${randomUUID()}`, config ? { config } : undefined);
     const pending = new Map();
+    const cooldowns = new Map();
     let running;
     let closing = false;
     let fatal;
@@ -61,6 +63,12 @@ export async function createCrawlerTransport({ input, proxyConfiguration, config
         preNavigationHooks: [async ({ request }, options) => {
             const operation = pending.get(request.uniqueKey);
             if (!operation || operation.signal?.aborted || closing) throw new NonRetryableError('Request cancelled');
+            const wait = (cooldowns.get(new URL(request.url).origin) ?? 0) - Date.now();
+            if (wait > 15000) throw new NonRetryableError('HTTP 429; Retry-After exceeds the 15-second retry wait limit. Retry the run later.');
+            if (wait > 0) {
+                try { await delay(wait, undefined, { signal: operation.signal }); }
+                catch { throw new NonRetryableError('Request cancelled during rate-limit cooldown'); }
+            }
             await verifyUrl(request.url);
             try { operation.onAttempt?.(); } catch (error) { throw new NonRetryableError(error.message); }
             // Redirects are handled and validated by the scraper. Internal
@@ -76,6 +84,19 @@ export async function createCrawlerTransport({ input, proxyConfiguration, config
                 options.headers = { ...options.headers, accept: 'application/json' };
                 options.http2 = false;
             }
+        }],
+        postNavigationHooks: [async ({ request, response }) => {
+            if (response.statusCode !== 429) return;
+            const operation = pending.get(request.uniqueKey);
+            if (!operation) return;
+            operation.rateLimits = (operation.rateLimits ?? 0) + 1;
+            const header = response.headers['retry-after'];
+            const seconds = header && /^\d+(?:\.\d+)?$/.test(String(header)) ? Number(header) * 1000 : Date.parse(String(header)) - Date.now();
+            const wait = Number.isFinite(seconds) ? Math.max(1000, seconds) : Math.min(5000, 1000 * (2 ** (operation.rateLimits - 1)));
+            // Never retry earlier than Retry-After. Long delays should be a
+            // visible failure rather than keeping a bounded example running.
+            cooldowns.set(new URL(request.url).origin, Date.now() + wait);
+            if (wait > 15000) throw new NonRetryableError('HTTP 429; Retry-After exceeds the 15-second retry wait limit. Retry the run later.');
         }],
         requestHandler: async ({ request, response, body }) => {
             settle(request.uniqueKey, null, { status: response.statusCode, headers: response.headers, body: body.toString('utf8') });

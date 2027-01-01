@@ -88,3 +88,30 @@ test('startup cancellation during URL validation cannot enqueue new work', async
         await assert.rejects(pending, /cancelled/);
     } finally { await transport.close(); }
 });
+
+test('rate-limited crawler retries respect Retry-After without losing session handling', async (t) => {
+    let calls = 0; const times = [];
+    const server = http.createServer((_request, response) => {
+        times.push(Date.now()); calls++;
+        response.writeHead(calls === 1 ? 429 : 200, { 'content-type':'application/json', 'retry-after':'1' }); response.end('{}');
+    });
+    await new Promise(resolve => server.listen(0,'127.0.0.1',resolve));
+    t.after(async () => { server.closeAllConnections(); await new Promise(resolve => server.close(resolve)); });
+    const config = new Configuration({persistStorage:false,purgeOnStart:false});
+    const transport = await createCrawlerTransport({input:{maxConcurrency:1,maxRequestRetries:1},config,verifyUrl:async url=>new URL(url)});
+    try {
+        const r = await transport.get(`http://127.0.0.1:${server.address().port}/product.json`);
+        assert.equal(r.status,200);assert.equal(calls,2);assert(times[1]-times[0]>=1000);
+    } finally { await transport.close(); }
+});
+
+test('long Retry-After fails visibly instead of retrying early', async (t) => {
+    let calls = 0;
+    const server = http.createServer((_request,response)=>{calls++;response.writeHead(429,{'content-type':'application/json','retry-after':'60'});response.end('{}');});
+    await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+    t.after(async()=>{server.closeAllConnections();await new Promise(resolve=>server.close(resolve));});
+    const config=new Configuration({persistStorage:false,purgeOnStart:false});
+    const transport=await createCrawlerTransport({input:{maxConcurrency:1,maxRequestRetries:3},config,verifyUrl:async url=>new URL(url)});
+    try { await assert.rejects(transport.get(`http://127.0.0.1:${server.address().port}/product.json`),/Retry-After/);assert.equal(calls,1); }
+    finally {await transport.close();}
+});

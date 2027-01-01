@@ -161,6 +161,10 @@ export async function scrape(input, io) {
             await Promise.all(batch.map(async (task) => {
                 try { const done = await handle(task); if (!cancelled && done !== false) seen.add(`${task.label}:${task.url}`); else state.pending.unshift(task); }
                 catch (error) {
+                    if (!cancelled && error.message.includes('Retry-After exceeds')) {
+                        summary.stopReason = 'rate_limited';
+                        summary.failures.push({ url: task.url, stage: task.label, message: error.message.slice(0, 400) });
+                    }
                     if (cancelled || summary.stopReason) { state.pending.unshift(task); if (!cancelled && summary.stopReason === 'write_failure') summary.failures.push({ stage: 'write', message: error.message.slice(0, 400) }); }
                     else { summary.failures.push({ url: task.url, stage: task.label, message: error.message.slice(0, 400) }); seen.add(`${task.label}:${task.url}`); }
                 }
@@ -173,7 +177,7 @@ export async function scrape(input, io) {
             if (!summary.stopReason && input.maxItems && summary.rows >= input.maxItems) summary.stopReason = 'row_limit';
             if (!summary.stopReason && input.maxRequestsPerCrawl && summary.products >= input.maxRequestsPerCrawl) summary.stopReason = 'product_limit';
             if (!summary.stopReason) summary.stopReason = 'exhausted';
-            summary.status = summary.failures.length || ['request_budget', 'sitemap_budget', 'write_failure'].includes(summary.stopReason) ? 'FAILED' : 'SUCCEEDED';
+            summary.status = summary.failures.length || ['request_budget', 'sitemap_budget', 'write_failure', 'rate_limited'].includes(summary.stopReason) ? 'FAILED' : 'SUCCEEDED';
             if (summary.status === 'FAILED' && summary.stopReason === 'exhausted') summary.stopReason = 'source_failures';
             if (!summary.products && !summary.recognizedSitemaps && summary.status === 'SUCCEEDED') { summary.status = 'FAILED'; summary.failures.push({ stage: 'discovery', message: 'No recognized product sitemap or product result' }); }
             await extendScraper({ ...helpers, label: 'FINISHED' });

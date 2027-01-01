@@ -9,7 +9,7 @@
   "maxTotalRequests": 20,
   "maxSitemapPages": 10,
   "maxConcurrency": 1,
-  "maxRequestRetries": 1,
+  "maxRequestRetries": 3,
   "proxyConfig": {
     "useApifyProxy": true
   },

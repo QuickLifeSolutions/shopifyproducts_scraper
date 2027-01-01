@@ -99,8 +99,8 @@
     "maxRequestRetries": {
       "title": "Max request retries",
       "description": "Crawler retry limit and blocked-session rotation limit per request. All attempts share maxTotalRequests; zero disables retries and rotations.",
-      "default": 1,
-      "prefill": 1,
+      "default": 3,
+      "prefill": 3,
       "type": "integer",
       "editor": "number",
       "minimum": 0,

@@ -122,3 +122,13 @@ test('crawler-owned rotations count actual attempts without outer-loop retry amp
     }});
     assert.equal(r.summary.retries,2); assert.equal(r.summary.requests,8); assert.equal(r.summary.products,1);
 });
+
+test('long source cooldown stops the run visibly and retains pending work',async()=>{
+    const r=await run({}, {io:{managesRetries:true},get:async(url,_opts,routes)=>{
+        if(url.endsWith('/products/a.json'))throw new Error('HTTP 429; Retry-After exceeds the 15-second retry wait limit. Retry the run later.');
+        return routes[url];
+    }});
+    assert.equal(r.summary.status,'FAILED');assert.equal(r.summary.stopReason,'rate_limited');
+    assert(r.summary.failures.some(f=>f.message.includes('Retry-After')));
+    assert(r.snapshots.at(-1).pending.some(task=>task.url.endsWith('/a')));
+});

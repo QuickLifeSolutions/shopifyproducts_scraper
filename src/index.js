@@ -4,7 +4,7 @@ import { createCrawlerTransport } from './crawler-transport.js';
 import { scrape } from './scraper.js';
 export { scrape } from './scraper.js';
 
-export const DEFAULTS = { startUrls: [{ url: 'https://www.deathwishcoffee.com/products/death-wish-coffee' }], maxRequestsPerCrawl: 1, maxItems: 3, maxTotalRequests: 20, maxSitemapPages: 10, maxConcurrency: 1, maxRequestRetries: 1, proxyConfig: { useApifyProxy: true }, checkForBanner: true, fetchHtml: false, debugLog: false, customData: {}, extendOutputFunction: 'async ({ item }) => item', extendScraperFunction: 'async () => {}' };
+export const DEFAULTS = { startUrls: [{ url: 'https://www.deathwishcoffee.com/products/death-wish-coffee' }], maxRequestsPerCrawl: 1, maxItems: 3, maxTotalRequests: 20, maxSitemapPages: 10, maxConcurrency: 1, maxRequestRetries: 3, proxyConfig: { useApifyProxy: true }, checkForBanner: true, fetchHtml: false, debugLog: false, customData: {}, extendOutputFunction: 'async ({ item }) => item', extendScraperFunction: 'async () => {}' };
 export function normalizeInput(raw = {}) {
     if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error('Input must be an object');
     for (const key of ['urls', 'waitForSelector', 'useProxy']) if (key in raw) throw new Error(`Unsupported input ${key}; use startUrls/proxyConfig; JavaScript rendering is not supported`);

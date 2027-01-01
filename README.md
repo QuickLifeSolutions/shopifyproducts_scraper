@@ -16,7 +16,7 @@ Use the maintained [example input](examples/input.json). The same input is used 
   "maxTotalRequests": 20,
   "maxSitemapPages": 10,
   "maxConcurrency": 1,
-  "maxRequestRetries": 1,
+  "maxRequestRetries": 3,
   "proxyConfig": { "useApifyProxy": true },
   "checkForBanner": true,
   "fetchHtml": false,
@@ -40,7 +40,7 @@ An omitted input or `{}` uses the maintained example. An explicitly cleared `sta
 | `maxTotalRequests` | 20 | All actual HTTP navigation attempts, including robots, sitemaps, currency, HTML, redirects, crawler retries and session rotations. Always bounded. |
 | `maxSitemapPages` | 10 | Independent sitemap document budget. |
 | `maxConcurrency` | 1 | Concurrent product fetches; discovery is sequential. |
-| `maxRequestRetries` | 1 | Crawlee request retries and session-rotation limit. Blocked sessions (including 403/429) are retired and retried with fresh sessions. All actual attempts share the HTTP budget; zero disables retries/rotations. |
+| `maxRequestRetries` | 3 | Crawlee request retries and session-rotation limit. Blocked sessions (including 403/429) are retired and retried with fresh sessions. All actual attempts share the HTTP budget; zero disables retries/rotations. |
 | `checkForBanner` | true | Require a Shopify marker in robots.txt for root discovery. Does not apply to a direct product URL. |
 | `fetchHtml` | false | Extra static HTML request exposing Cheerio `context.$` to hooks. No rendered browser. |
 
@@ -90,7 +90,7 @@ Only execute JavaScript supplied by a trusted Actor owner. Extension functions a
 
 ## Reliability and cancellation
 
-Results are written before their emission keys are marked complete. `CHECKPOINT` retains pending work and emitted IDs, and `RUN_SUMMARY` survives graceful cancellation. In-flight HTTP work receives an abort signal. Use Apify's graceful abort rather than force-aborting when summaries matter.
+Results are written before their emission keys are marked complete. `CHECKPOINT` retains pending work and emitted IDs, and `RUN_SUMMARY` survives graceful cancellation. In-flight HTTP work and rate-limit cooldowns receive an abort signal. HTTP 429 retries honor Retry-After up to 15 seconds (otherwise stop with rate_limited); missing headers use bounded exponential cooldowns of 1–5 seconds. All retries share the HTTP attempt budget. Use Apify's graceful abort rather than force-aborting when summaries matter.
 
 Dataset pushes and KV checkpoints are not a cross-store transaction. A hard kill between a durable push and checkpoint save can duplicate a row after resurrection. Consumers should deduplicate using hostname + `id` + `variant_id`. A migration is checkpointed as ABORTED on the outgoing container and resumes on the new container. Custom hooks and storage writes cannot always be interrupted immediately. Request timeout is 20 seconds, response size is capped at 8 MiB, redirects at five, pending discovery at 100,000 URLs, and discovered/redirected targets must stay on the same store (www alias allowed). HTTPS downgrade, credentials, private/local addresses and unsafe ports are rejected. DNS is checked before requests; DNS rebinding and a proxy's independent resolution remain residual risks.
 
