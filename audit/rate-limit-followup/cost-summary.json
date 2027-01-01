@@ -1,0 +1,9 @@
+{
+  "observedAt": "2027-01-01T15:11:04.745Z",
+  "runs": 17,
+  "builds": 3,
+  "runUsageUsd": 0.022912877310865463,
+  "buildUsageUsd": 0.004346666666666667,
+  "totalObservedUsd": 0.02725954397753213,
+  "note": "Latest reported usage, not settled billing. Includes diagnostic and failed candidate runs. No production or paid competitor runs."
+}

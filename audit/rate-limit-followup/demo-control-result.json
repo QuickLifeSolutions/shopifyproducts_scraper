@@ -1,0 +1,65 @@
+{
+  "name": "demo-control",
+  "id": "vCdrFRlyZ0Dm0vEoh",
+  "actId": "EcVXdeCli75Lqff51",
+  "buildId": "pF5YkQxq8lFrbWvrx",
+  "status": "FAILED",
+  "startedAt": "2027-01-01T14:44:39.232Z",
+  "finishedAt": "2027-01-01T14:44:43.835Z",
+  "stats": {
+    "inputBodyLen": 409,
+    "migrationCount": 0,
+    "rebootCount": 0,
+    "restartCount": 0,
+    "durationMillis": 4471,
+    "resurrectCount": 0,
+    "runTimeSecs": 4.471,
+    "metamorph": 0,
+    "computeUnits": 0.0003104861111111111,
+    "memAvgBytes": 85008885.25190839,
+    "memMaxBytes": 104697856,
+    "memCurrentBytes": 0,
+    "cpuAvgUsage": 29.443736171901286,
+    "cpuMaxUsage": 49.13713561158827,
+    "cpuCurrentUsage": 0,
+    "netRxBytes": 64805,
+    "netTxBytes": 32184
+  },
+  "options": {
+    "build": "1.0.11",
+    "timeoutSecs": 90,
+    "memoryMbytes": 256,
+    "maxTotalChargeUsd": 0.1,
+    "isMaxTotalChargeUsdSetByUser": true,
+    "diskMbytes": 512
+  },
+  "usageTotalUsd": 0.000611463184548749,
+  "summary": {
+    "status": "FAILED",
+    "stopReason": "rate_limited",
+    "requests": 2,
+    "sitemapPages": 0,
+    "products": 0,
+    "rows": 0,
+    "retries": 0,
+    "failures": [
+      {
+        "url": "https://theme-dawn-demo.myshopify.com/products/puff-olive-leaf",
+        "stage": "PRODUCT",
+        "message": "HTTP 429; Retry-After exceeds the 15-second retry wait limit. Retry the run later."
+      }
+    ],
+    "startedAt": "2027-01-01T14:44:41.837Z",
+    "finishedAt": "2027-01-01T14:44:43.461Z",
+    "elapsedMillis": 1624
+  },
+  "rowCount": 0,
+  "datasetTotal": 0,
+  "datasetItemCountAfterSettling": 0,
+  "datasetId": "Qu6RrwGsHphraF2gR",
+  "storeId": "HEwZnMlr6RLCrAR0H",
+  "output": {
+    "products": "https://api.apify.com/v2/datasets/Qu6RrwGsHphraF2gR/items",
+    "summary": "https://api.apify.com/v2/key-value-stores/HEwZnMlr6RLCrAR0H/records/RUN_SUMMARY"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "runId": "aKhXBFAuAMiavXOmB",
+  "status": "FAILED",
+  "usageTotalUsd": 0.0008834620251258215,
+  "results": [
+    {
+      "kind": "html",
+      "status": 403,
+      "headers": {
+        "server": "cloudflare",
+        "content-type": "text/html; charset=utf-8",
+        "x-request-id": "854c5d16-9108-419f-8fe6-278a54230f66-1798814466"
+      },
+      "cookieCount": 0,
+      "bodyPreview": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n  <script id=\"human-signals-library\" async nonce=\"+I203B+XXWUeyK3iCoQSEg==\" src=\"https://cdn.shopify.com/shopifycloud/perf-kit/human-signals-2.8.0.iife.min.js\"></scr",
+      "product": null,
+      "catalog": null
+    },
+    {
+      "kind": "product",
+      "status": 429,
+      "headers": {
+        "server": "cloudflare",
+        "retry-after": "60",
+        "content-type": "application/json",
+        "x-request-id": "23147fc7-17dc-496b-935a-1bed8e09cee0-1798814468"
+      },
+      "cookieCount": 0,
+      "bodyPreview": "{\n  \"errors\": [\n    {\n      \"message\": \"You have sent too many requests. Try again soon.\",\n      \"extensions\": {\n        \"code\": \"TOO_MANY_REQUESTS\"\n      }\n    }\n  ]\n}\n",
+      "product": null,
+      "catalog": null
+    },
+    {
+      "kind": "catalog",
+      "status": 429,
+      "headers": {
+        "server": "cloudflare",
+        "retry-after": "60",
+        "content-type": "application/json",
+        "x-request-id": "f856a613-fa12-4259-8e86-37805e728a46-1798814529"
+      },
+      "cookieCount": 0,
+      "bodyPreview": "{\n  \"errors\": [\n    {\n      \"message\": \"You have sent too many requests. Try again soon.\",\n      \"extensions\": {\n        \"code\": \"TOO_MANY_REQUESTS\"\n      }\n    }\n  ]\n}\n",
+      "product": null,
+      "catalog": null
+    }
+  ]
+}

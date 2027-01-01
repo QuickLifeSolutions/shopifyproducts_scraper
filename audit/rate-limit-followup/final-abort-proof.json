@@ -1,0 +1,24 @@
+{
+  "runId": "gQXT0LWobAXMiAj4M",
+  "status": "ABORTED",
+  "requestedAt": "2027-01-01T15:06:35.649Z",
+  "finishedAt": "2027-01-01T15:07:05.951Z",
+  "observedAt": "2027-01-01T15:07:06.494Z",
+  "summary": {
+    "status": "ABORTED",
+    "stopReason": "cancelled",
+    "requests": 1,
+    "sitemapPages": 1,
+    "products": 0,
+    "rows": 0,
+    "retries": 0,
+    "failures": [],
+    "startedAt": "2027-01-01T15:06:34.455Z",
+    "finishedAt": "2027-01-01T15:06:36.342Z",
+    "elapsedMillis": 1887
+  },
+  "checkpoint": {
+    "status": "ABORTED",
+    "pending": 1
+  }
+}

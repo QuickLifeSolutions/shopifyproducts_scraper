@@ -1,0 +1,59 @@
+{
+  "name": "final-schema-prefill-1",
+  "id": "xXYjHMi0EKTvg1Yka",
+  "actId": "EcVXdeCli75Lqff51",
+  "buildId": "8fDUwakBxq50keEQc",
+  "status": "SUCCEEDED",
+  "startedAt": "2027-01-01T15:03:41.530Z",
+  "finishedAt": "2027-01-01T15:03:45.798Z",
+  "stats": {
+    "inputBodyLen": 406,
+    "migrationCount": 0,
+    "rebootCount": 0,
+    "restartCount": 0,
+    "durationMillis": 4120,
+    "resurrectCount": 0,
+    "runTimeSecs": 4.12,
+    "metamorph": 0,
+    "computeUnits": 0.0002861111111111111,
+    "memAvgBytes": 91084941.57272443,
+    "memMaxBytes": 97181696,
+    "memCurrentBytes": 0,
+    "cpuAvgUsage": 31.683428564223853,
+    "cpuMaxUsage": 80.30989898989898,
+    "cpuCurrentUsage": 0,
+    "netRxBytes": 52783,
+    "netTxBytes": 26954
+  },
+  "options": {
+    "build": "1.0.14",
+    "timeoutSecs": 300,
+    "memoryMbytes": 256,
+    "maxTotalChargeUsd": 0.1,
+    "isMaxTotalChargeUsdSetByUser": true,
+    "diskMbytes": 512
+  },
+  "usageTotalUsd": 0.000619893643124236,
+  "summary": {
+    "status": "SUCCEEDED",
+    "stopReason": "row_limit",
+    "requests": 2,
+    "sitemapPages": 0,
+    "products": 1,
+    "rows": 3,
+    "retries": 0,
+    "failures": [],
+    "startedAt": "2027-01-01T15:03:42.720Z",
+    "finishedAt": "2027-01-01T15:03:45.402Z",
+    "elapsedMillis": 2682
+  },
+  "rowCount": 3,
+  "datasetTotal": 3,
+  "datasetItemCountAfterSettling": 3,
+  "datasetId": "fvI9ZsI5Y5rpnkqjm",
+  "storeId": "yj2P9ZpNBwfAoVcIR",
+  "output": {
+    "products": "https://api.apify.com/v2/datasets/fvI9ZsI5Y5rpnkqjm/items",
+    "summary": "https://api.apify.com/v2/key-value-stores/yj2P9ZpNBwfAoVcIR/records/RUN_SUMMARY"
+  }
+}

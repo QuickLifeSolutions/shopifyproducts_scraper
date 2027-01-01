@@ -1,0 +1,43 @@
+{
+  "runId": "yaXbIuuEBVUY7dAXv",
+  "status": "FAILED",
+  "usageTotalUsd": 0.0006250368692361646,
+  "results": [
+    {
+      "endpoint": "h2-fetch",
+      "status": 429,
+      "headers": {
+        "server": "cloudflare",
+        "retry-after": "60",
+        "content-type": "application/json",
+        "x-request-id": "d4b1ff96-d949-41a1-a210-c47420fbad89-1798814333"
+      },
+      "requestHeaders": {
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+        "accept": "application/json",
+        "sec-fetch-dest": "empty",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-site": "same-origin",
+        "accept-language": "en-US"
+      },
+      "bodyPreview": "{\n  \"errors\": [\n    {\n      \"message\": \"You have sent too many requests. Try again soon.\",\n      \"extensions\": {\n        \"code\": \"TOO_MANY_REQUESTS\"\n      }\n    }\n  ]\n}\n",
+      "product": null
+    },
+    {
+      "endpoint": "identified-client",
+      "status": 429,
+      "headers": {
+        "server": "cloudflare",
+        "retry-after": "60",
+        "content-type": "application/json",
+        "x-request-id": "ca8dee21-8dec-4422-9711-338d0921efaf-1798814393"
+      },
+      "requestHeaders": {
+        "user-agent": "ShopifyProductsScraper/1.0 (+https://apify.com/dainty_screw/shopify-products-scraper)",
+        "accept": "application/json"
+      },
+      "bodyPreview": "{\n  \"errors\": [\n    {\n      \"message\": \"You have sent too many requests. Try again soon.\",\n      \"extensions\": {\n        \"code\": \"TOO_MANY_REQUESTS\"\n      }\n    }\n  ]\n}\n",
+      "product": null
+    }
+  ]
+}

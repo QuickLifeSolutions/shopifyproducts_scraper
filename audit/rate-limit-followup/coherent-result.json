@@ -1,0 +1,64 @@
+{
+  "name": "coherent",
+  "id": "zoF9iduqflc39B9rY",
+  "actId": "EcVXdeCli75Lqff51",
+  "buildId": "pF5YkQxq8lFrbWvrx",
+  "status": "FAILED",
+  "startedAt": "2027-01-01T14:34:53.102Z",
+  "finishedAt": "2027-01-01T14:37:00.186Z",
+  "stats": {
+    "inputBodyLen": 2440,
+    "migrationCount": 0,
+    "rebootCount": 0,
+    "restartCount": 0,
+    "durationMillis": 126941,
+    "resurrectCount": 0,
+    "runTimeSecs": 126.941,
+    "metamorph": 0,
+    "computeUnits": 0.008815347222222223,
+    "memAvgBytes": 96081952.45239182,
+    "memMaxBytes": 108113920,
+    "memCurrentBytes": 0,
+    "cpuAvgUsage": 1.0318251060017893,
+    "cpuMaxUsage": 53.678846394984326,
+    "cpuCurrentUsage": 0,
+    "netRxBytes": 192684,
+    "netTxBytes": 105667
+  },
+  "options": {
+    "build": "1.0.11",
+    "timeoutSecs": 180,
+    "memoryMbytes": 256,
+    "maxTotalChargeUsd": 0.1,
+    "isMaxTotalChargeUsdSetByUser": true,
+    "diskMbytes": 512
+  },
+  "usageTotalUsd": 0.0021381115062501697,
+  "summary": {
+    "status": "FAILED",
+    "stopReason": "runtime_error",
+    "requests": 0,
+    "sitemapPages": 0,
+    "products": 0,
+    "rows": 0,
+    "retries": 0,
+    "failures": [
+      {
+        "stage": "runtime",
+        "message": "Bounded diagnostic complete; normal scraping deliberately not started"
+      }
+    ],
+    "startedAt": "2027-01-01T14:34:55.451Z",
+    "finishedAt": "2027-01-01T14:36:59.074Z",
+    "elapsedMillis": 123623
+  },
+  "rowCount": 0,
+  "datasetTotal": 0,
+  "datasetItemCountAfterSettling": 0,
+  "datasetId": "CfhRSVFuibS5t38Z9",
+  "storeId": "Yh8Zo3hdIHkJPQKF8",
+  "output": {
+    "products": "https://api.apify.com/v2/datasets/CfhRSVFuibS5t38Z9/items",
+    "summary": "https://api.apify.com/v2/key-value-stores/Yh8Zo3hdIHkJPQKF8/records/RUN_SUMMARY"
+  }
+}

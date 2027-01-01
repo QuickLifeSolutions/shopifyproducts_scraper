@@ -1,0 +1,15 @@
+{
+  "id": "ZgsnvkVhVavRAVmS5",
+  "status": "FAILED",
+  "buildId": "8fDUwakBxq50keEQc",
+  "usageTotalUsd": 0.00007164113576544656,
+  "comparison": {
+    "host": "[platform-assigned private gateway]",
+    "port": 8011,
+    "groups": [],
+    "country": null,
+    "usesApifyProxy": true,
+    "runProxyMatchesAccount": false,
+    "envHost": "[platform-assigned private gateway]"
+  }
+}

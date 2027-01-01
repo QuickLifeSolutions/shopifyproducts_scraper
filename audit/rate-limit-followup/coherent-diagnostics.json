@@ -1,0 +1,47 @@
+{
+  "runId": "zoF9iduqflc39B9rY",
+  "status": "FAILED",
+  "usageTotalUsd": 0.001464114363372326,
+  "results": [
+    {
+      "endpoint": ".json",
+      "status": 429,
+      "headers": {
+        "server": "cloudflare",
+        "retry-after": "60",
+        "content-type": "application/json",
+        "x-request-id": "32129272-ef60-43b5-9790-452352d6dc04-1798814156"
+      },
+      "requestHeaders": {
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+        "accept": "application/json",
+        "sec-fetch-dest": "empty",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-site": "same-origin",
+        "accept-language": "en-US"
+      },
+      "bodyPreview": "{\n  \"errors\": [\n    {\n      \"message\": \"You have sent too many requests. Try again soon.\",\n      \"extensions\": {\n        \"code\": \"TOO_MANY_REQUESTS\"\n      }\n    }\n  ]\n}\n",
+      "product": null
+    },
+    {
+      "endpoint": ".js",
+      "status": 429,
+      "headers": {
+        "server": "cloudflare",
+        "retry-after": "60",
+        "content-type": "application/json",
+        "x-request-id": "013aaa59-751e-4af3-9bf3-d10cf223e8b5-1798814218"
+      },
+      "requestHeaders": {
+        "user-agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+        "accept": "application/json",
+        "sec-fetch-dest": "empty",
+        "sec-fetch-mode": "cors",
+        "sec-fetch-site": "same-origin",
+        "accept-language": "en-US"
+      },
+      "bodyPreview": "{\n  \"errors\": [\n    {\n      \"message\": \"You have sent too many requests. Try again soon.\",\n      \"extensions\": {\n        \"code\": \"TOO_MANY_REQUESTS\"\n      }\n    }\n  ]\n}\n",
+      "product": null
+    }
+  ]
+}

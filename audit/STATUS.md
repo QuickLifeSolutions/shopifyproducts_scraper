@@ -1,79 +1,69 @@
-# Shopify audit — final handoff, 2027-01-01
+# Shopify 429 recovery — verified private handoff
 
-**Implemented/pushed on `codex/shopify-store-readiness`; production code unchanged. Fresh-run readiness remains BLOCKED by storefront HTTP 429 / long Retry-After responses.** Passing tests/schemas is not a clean default-run certification or relisting guarantee.
+**Completed on the private test Actor. Five consecutive fresh default/prefill/API-example runs succeeded with three useful rows each. Real pagination returned 11 variants from two products on two distinct sitemap pages. Production was not deployed or modified in this follow-up.**
 
-## Identity and scope
+Repository/branch: [QuickLifeSolutions/shopifyproducts_scraper — codex/shopify-store-readiness](https://github.com/QuickLifeSolutions/shopifyproducts_scraper/tree/codex/shopify-store-readiness). Follow-up baseline 489b3e0; runtime commit [71313f6](https://github.com/QuickLifeSolutions/shopifyproducts_scraper/commit/71313f660658f7110326427a35dd8a30ba70a853). Previous blocked handoff is retained in [rate-limit-followup/PRIOR-STATUS.md](rate-limit-followup/PRIOR-STATUS.md); its readiness limitations are superseded by the evidence below.
 
-User confirmed Shopify after resolving the Expedia link-text ambiguity: **RTtOrCLuwbdkujaID / dainty_screw/shopify-products-scraper**, [repository](https://github.com/QuickLifeSolutions/shopifyproducts_scraper). Clean master baseline `6d74af50fdc5a60ad94fe075a3c8ab93dd95942a`; fetched origin before branching. Reviewed/integrated prior crawler correction through 9d30c79, preserving sessions rather than the earlier bare-HTTP transport. Historical report retained in [PRIOR-SESSION-STATUS.md](PRIOR-SESSION-STATUS.md).
+## What changed
 
-Runtime commits: [da43e1a](https://github.com/QuickLifeSolutions/shopifyproducts_scraper/commit/da43e1a893bdd31cae5eaf8c93b2a9c74efccbfa), [77d21a6](https://github.com/QuickLifeSolutions/shopifyproducts_scraper/commit/77d21a65462286841c011a4746c821a0b48c23df).
+- Kept CheerioCrawler/SDK 3, the **same automatic Apify proxy strategy**, configured groups/country/custom-proxy overrides, healthy-session reuse and original 401/403/429 blocked-session retirement. No residential/direct substitution, gateway override, cloud credential replacement or permissions change.
+- Switched the HTTP client to the matching Crawlee 3.18.4 Impit adapter, using a consistent browser-compatible network profile. This is still HTTP extraction, not JavaScript rendering. HTTP/3/direct fallback disabled; TLS certificate checks enabled. The native request receives the cancellation signal; redirects remain manually validated and bodies capped at8 MiB.
+- Fixed the main recovery faults: the previous 15-second ceiling rejected actual **Retry-After: 60**, and retaining a repeatedly throttled session did not restore access. Cooldowns now happen outside the 30-second crawler handler timeout, blocked sessions retire within the same proxy configuration, and retries share the actual-attempt/work budget.
+- One logical request per origin, one-second pacing, at most initial attempt plus maxRequestRetries. Up to 195 seconds of cumulative cooldown permits three 60-second waits. Exhaustion remains an explicit FAILED/rate_limited outcome with pending work retained. Summaries expose rateLimitResponses/rateLimitWaitMillis; upstream429s are not hidden.
+- Added sitemap provenance to the filter hook and output context for real pagination verification. Only verification hooks add source_sitemap/source_variant_count to rows; the default row contract is unchanged.
+- **Default URL/input unchanged**: Death Wish Coffee product, product cap 1, rows 3, requests 20, sitemaps 10, concurrency 1, retries 3, automatic Apify proxy. Runtime, schema/default/prefill, README and examples align. The private API example matches the maintained sample.
+- Private Actor timeout is now **300 seconds**, memory remains 256 MB. README API request uses300 seconds. Production timeout/configuration unchanged.
 
-Production: version 0.0, Git `https://github.com/QuickLifeSolutions/shopifyproducts_scraper#master`, latest **mLgIXEyCRA9f2k1Tb / 0.0.10**, beta **QaBhADIYeamBY3Y3M**. Source, tags, run defaults, pricing, permissions, publication and SEO metadata compare unchanged. No production run/build performed. Only authorized mutation: **exampleRunInput** aligned with examples/api-input.json and read back. This does not deploy code or reset saved inputs. [Before/after evidence](current/production-unchanged.json).
+Native-client changes alone were insufficient: candidate 1.0.13 still failed while retaining a throttled session. Final 1.0.14 combines the client, pacing, correct cooldown placement and restored rotation. No claim that TLS alone was the universal cause of blocking.
 
-Production remains isListed=false, delisted 2026-12-22, FULL_PERMISSIONS. No Store publication. Other 15 Actors are pending individually in [DELISTING-QUEUE.md](DELISTING-QUEUE.md).
+## Private build and actual rows
 
-## Implemented fixes
+Actor **EcVXdeCli75Lqff51 / dainty_screw/shopify-products-audit-20261123**, still private/LIMITED_PERMISSIONS. Final [build 1.0.14](https://console.apify.com/actors/EcVXdeCli75Lqff51/builds/1.0.14): **8fDUwakBxq50keEQc**, SUCCEEDED. Seventeen uploaded runtime/build/schema/document files match the verified source; [manifest](rate-limit-followup/runtime-manifest.json), [source verification](rate-limit-followup/source-verification.json). Later evidence/CI-only edits do not change that runtime.
 
-- Actor output definition links to actual dataset and RUN_SUMMARY; typed variant dataset/view; exact-key KV summary collection. Input defaults/prefill/bounds align with runtime, README and maintained input/API samples. Web-server schema **not applicable**: batch Actor, no HTTP/Standby server.
-- Preserved automatic Apify/custom proxies, explicit residential groups/country, session-aware proxy assignment, blocked-session retirement and persistCookiesPerSession:false. No direct fallback or proxy-type substitution.
-- JSON endpoints request application/json over HTTP/1.1 while retaining Crawlee sessions. Diagnostics found document-style HTTP/2 challenges where JSON negotiation returned products; access is still not guaranteed.
-- HTTP 429 respects Retry-After up to 15 seconds, otherwise stops with rate_limited and retains pending work. Missing headers use abortable 1–5 second backoff. Actual attempts share the work budget.
-- Fixed canonical seed deduplication, inventory string/zero handling, option names overwriting reserved typed fields, extension/customData validation and explicit failure reasons. No invented currency/availability.
-- Retained separate product/row/request/sitemap budgets, serialized output caps, checkpoints, safe URL/DNS/redirect/body boundaries and migration documentation. Failures remain summaries, not product rows.
-- Old Smyle sample verified to be WooCommerce. Current sample is `https://www.deathwishcoffee.com/products/death-wish-coffee`: product cap 1, rows 3, attempts 20, sitemaps 10, concurrency 1, retries 3, automatic Apify proxy. It returned useful data before subsequent throttling; **exact-default clean reliability is not verified**.
-- Clean lockfile/Docker installs, Node 22.13+/24, read-only CI. Updated Crawlee within major3 and vulnerable dependencies. Small domutils adapter restores removed DOM predicates while using patched upstream algorithms; direct forcing was rejected by extraction tests. Docker copies the adapter before npm ci. **Zero current npm vulnerabilities.**
+Fresh runs used independent datasets/KV stores, 256 MB, 300-second timeouts and $0.10 event-charge caps. The event cap is not a universal compute/proxy ceiling.
 
-## Verification
+| Input | Run | Rows | Application time | Recovered429s |
+| --- | --- | --- | --- | --- |
+| Empty API input1 |[GMsmvbdMLSG3gVdDQ](https://console.apify.com/actors/runs/GMsmvbdMLSG3gVdDQ)|3|191.193s|3 |
+| Actual built-schema prefill1 |[xXYjHMi0EKTvg1Yka](https://console.apify.com/actors/runs/xXYjHMi0EKTvg1Yka)|3|2.682s|0 |
+| Stored private API example |[2O4TUSFrOJRlBuzUg](https://console.apify.com/actors/runs/2O4TUSFrOJRlBuzUg)|3|2.531s|0 |
+| Actual built-schema prefill2 |[XjPLoXJCfAUZ8MAAl](https://console.apify.com/actors/runs/XjPLoXJCfAUZ8MAAl)|3|3.240s|0 |
+| Empty API input2 |[49tlORHzACXJue8EV](https://console.apify.com/actors/runs/49tlORHzACXJue8EV)|3|2.745s|0 |
 
-**26 tests pass**, covering overlapping/nested sitemap pagination, typed extraction, concurrent caps, independent work budgets, blocked/malformed/404/empty responses, real crawler sessions, redirects,8 MiB body bounds, write failure/resume, cancellation and Retry-After. Clean npm ci, lint, maintained-input validation, all four Apify schemas, saved-evidence checks and npm audit pass.
+All five **SUCCEEDED**, with zero unresolved failures, product 263612097 / Dark Roast Coffee, distinct variant IDs and USD prices **19.99, 39.98, 59.97**. The slow case made five actual requests: metadata plus four product attempts, with three respected cooldowns totaling 179.942 seconds. This is recovered throttling, not elimination of every upstream429.
 
-[Runtime CI](https://github.com/QuickLifeSolutions/shopifyproducts_scraper/actions/runs/53150754563) passed Linux Node 22/24 for 77d21a6. Final evidence-only CI additionally verifies current saved evidence; final response supplies its link. No auto-deployment added.
+Additional final-build checks:
 
-Actual local apify run, isolated stores:
+- **Strict row cap:** [65K9UZgkEPtAsunZ0](https://console.apify.com/actors/runs/65K9UZgkEPtAsunZ0), SUCCEEDED, exactly **one row from eight actual source variants**, two requests.
+- **Real pagination:** [HQHbTwWgSDWk85Xnu](https://console.apify.com/actors/runs/HQHbTwWgSDWk85Xnu), SUCCEEDED, **11 rows / two products / two distinct ranged sitemap pages**. Fetched eight sitemap documents, recognized seven product pages, made 14 requests, recovered two 429s with 119.947 seconds of cooldown. Application 155.065 s. A trusted test filter selected one product per distinct page; the two selected products contained six and five variants, all eleven saved. This is a bounded cross-page verification, not a claim to have extracted the entire store.
+- **Active cancellation:** [gQXT0LWobAXMiAj4M](https://console.apify.com/actors/runs/gQXT0LWobAXMiAj4M), ABORTED after actual HTTP navigation. Final summary/checkpoint both ABORTED; one pending task retained. Summary saved 15:06:36.342Z after abort request 15:06:35.649Z; platform completed 15:07:05.951Z. Application persistence under a second; platform graceful window approximately 30 seconds. Hard kills differ.
 
-| Case | Result |
-| --- | --- |
-| Default automatic proxy | Exit91, FAILED/proxy_error. Saved local proxy password rejected: User not found. No fallback or unchanged credential retry. |
-| Direct diagnostic before JSON correction | FAILED/request_budget at15 attempts,0 rows; endpoint403s. |
-| Direct diagnostic after correction, Death Wish catalog | **SUCCEEDED**,3 typed rows,1 product,5 attempts,2 sitemap documents,0 retries, application **2.622 s**, exit0. |
+[Cloud evidence](rate-limit-followup/cloud-evidence.json) and associated *-rows.json files record actual rows, summaries, timings, storage IDs, costs and sanitized output URLs. Dataset item lists and settled metadata counts agree: 3 for each default, 1 for strict cap, 11 for pagination. Every row validates, identities are unique within a run, and no technical error rows are emitted. Early metadata reads lagged writes; final assertions use settled reads.
 
-Direct diagnostics are separate from local proxy readiness. Summaries/rows saved as current/local-*.json. Valid local proxy credentials remain required.
+## Local checks, CI and cost
 
-## Private cloud evidence
+**30 tests pass**, including real custom-proxy forwarding, session retirement/reuse, Retry-After parsing/delay, cancellation during cooldown, startup/active cancellation, strict limits, write/resume, typed extraction, safe redirects,8 MiB cap and two-page provenance. Clean npm ci, lint, input/example validation, all four applicable Apify schemas and npm audit pass; **zero vulnerabilities**.
 
-Reused private Actor **EcVXdeCli75Lqff51 / dainty_screw/shopify-products-audit-20261123**, still private/LIMITED_PERMISSIONS. Runs used256 MB,120-second timeout, $0.10 event-charge cap and bounded work. Event cap is not a compute/proxy/build ceiling. No competitor paid runs.
+[Runtime CI for 71313f6](https://github.com/QuickLifeSolutions/shopifyproducts_scraper/actions/runs/53156695923) passed Linux Node 22/24, including native dependency installation. Final evidence-only CI adds scripts/verify-rate-limit-evidence.mjs; its exact link is in the final response. Historical evidence is now checked against its recorded Git commit rather than incorrectly comparing it with changed runtime files.
 
-Final [build 1.0.11](https://console.apify.com/actors/EcVXdeCli75Lqff51/builds/1.0.11), **pF5YkQxq8lFrbWvrx**, SUCCEEDED. Seventeen uploaded runtime/build/schema/document files match current source: [manifest](current/runtime-manifest.json), [verification](current/source-verification.json). Later audit/CI edits do not alter these files.
+Actual local **apify run** with the same automatic proxy input succeeded: three rows, two requests, zero retries, 4.018 s application time, exit0. The stale local proxy password was replaced only in the child test environment with the active account's existing proxy credential. No Registry/global credential changes, direct fallback or cloud credential override. [Local proof](rate-limit-followup/local-proxy-result.json).
 
-| Case | Build | Run evidence | Actual outcome |
-| --- | --- | --- | --- |
-| Stale prefill / empty |1.0.8|[prefill](https://console.apify.com/actors/runs/hUQQI3e5djiut6cXY), [empty](https://console.apify.com/actors/runs/bUWGu4nnC7MgzWwCK)|FAILED,0 rows: no longer Shopify |
-| Corrected catalog prefill / empty |1.0.9|[prefill](https://console.apify.com/actors/runs/dnaU5MuFczQmOzP8c), [empty](https://console.apify.com/actors/runs/UKc4zZomaheci36gL)|3 valid rows each, but FAILED for earlier429s; partial rows retained |
-| Direct product strict cap |1.0.10|[Bx7TBleoMhvvNzHy9](https://console.apify.com/actors/runs/Bx7TBleoMhvvNzHy9)|**SUCCEEDED**, exactly 1 row from 8 actual variants,2 attempts, application2.601 s. Trusted test hook records source_variant_count; not default output |
-| Final exact prefill / empty |1.0.11|[prefill](https://console.apify.com/actors/runs/QKMxZ75aQTUqF8fGl), [empty](https://console.apify.com/actors/runs/J0Vlmpxv8pCXrttqB)|FAILED/rate_limited,0 rows,2 attempts each. Long Retry-After stopped retries; **readiness blocker** |
-| One-attempt budget |1.0.11|[d5bUwEYYHMv93lyOQ](https://console.apify.com/actors/runs/d5bUwEYYHMv93lyOQ)|FAILED/request_budget, exactly 1 attempt,0 rows |
-| Missing product / alternate store |1.0.11|[missing](https://console.apify.com/actors/runs/G2iHXXuGd7m9yB4Rr), [alternate](https://console.apify.com/actors/runs/H4hqk6jvLphqgo0Pi)|FAILED/rate_limited,0 rows; real404 response not verified |
-| Tentree pagination |1.0.9|[uICg1pXBUcRVCSRdr](https://console.apify.com/actors/runs/uICg1pXBUcRVCSRdr)|8 sitemap documents fetched,7 product pages recognized;0 rows, TIMED-OUT amid429s. Positive overlap/deduplication verified in controlled tests; no full cloud completion claim |
-| Active HTTP graceful abort |1.0.11|[zLWfsOdjfjJSCE0nI](https://console.apify.com/actors/runs/zLWfsOdjfjJSCE0nI)|ABORTED; summary/checkpoint ABORTED,1 pending task. Real Fetching log observed before abort |
+Additional observed usage for this follow-up: **17 runs $0.02291288 + three builds $0.00434667 = $0.02725954**, about 2.7 US cents, including diagnostics and failed candidates. Combined with the preceding audit's reported usage: approximately **$0.06321**. Latest API-reported run/build usage, not settled invoices; storage/API charges may accrue separately. [Cost evidence](rate-limit-followup/cost-summary.json). No paid competitor or production runs.
 
-Abort requested14:19:19.783Z; summary saved14:19:20.453Z; platform finished14:19:50.061Z. Persistence under a second; platform completion used its approximately 30-second graceful window. Hard kills are different.
+## Production boundary and reproduction
 
-[All 21 runs](current/cloud-evidence.json) record options, timing, summaries, storage IDs/output paths and costs. Associated *-rows.json files contain actual rows: all validate, identities unique, no technical error rows. Signed access queries removed before committing; output paths/records checked.
+Production **RTtOrCLuwbdkujaID** remains version 0.0, Git `https://github.com/QuickLifeSolutions/shopifyproducts_scraper#master`, latest **mLgIXEyCRA9f2k1Tb / 0.0.10**. Source, tags, pricing, permissions, run defaults, publication and SEO settings compare unchanged; **no production mutations in this follow-up**. [Proof](rate-limit-followup/production-unchanged.json). The prior production API example already matches the unchanged input sample. Store publication remains pending owner rollout; this task did not relist production.
 
-Observed2027-01-01T14:21:46Z: **runs $0.02725815 +4 builds $0.00869511 = $0.03595326**, about3.6 US cents. Latest reported usage, not settled invoice totals; storage/API usage may accrue separately. [Costs](current/cost-summary.json). No active runs remain.
+To reproduce on the private Actor:
 
-## Limitations and exact owner steps
+1. Open **EcVXdeCli75Lqff51 → Input → JSON**. Replace the whole saved input with **examples/input.json**, save, and start a **new** run using **build 1.0.14**, 256 MB and **300-second timeout**. Its private default timeout/API example are already aligned. Saved tasks/old run inputs are not reset by rebuilding.
+2. A fresh API body `{}` also works; the separately tested schema prefill and private example normalize to the same defaults. Keep proxyConfig unchanged unless deliberately selecting your own supported proxy settings.
+3. Locally provide a valid active-account Apify proxy credential through the secret environment, use fresh CRAWLEE_STORAGE_DIR/APIFY_LOCAL_STORAGE_DIR, then run **apify run --purge --input-file examples/input.json**. On Windows include Windows PowerShell in PATH. Verification: npm ci; npm test; npm run lint; npm run validate; apify validate-schema; npm audit --audit-level=moderate; node scripts/verify-rate-limit-evidence.mjs.
 
-**Open gates:** exact-default cloud runs throttled; clean useful defaults and positive cloud pagination unverified. Further unchanged probes stopped. Respect source cooldown before retesting. No proxy-type/geography switch, browser challenge solving or paid provider introduced to force a pass. Local default credentials need repair.
+Production rollout is deliberately pending. If later approved, review/merge this branch into master and rebuild production version 0.0. Its buildTag is already latest, so rebuilding can automatically advance production. Do not run an unqualified production push. After deployment, replace saved Input JSON explicitly; update customer tasks individually rather than overwriting them automatically.
 
-Collections retain legacy store-wide discovery with warning; collection filtering, keyword search, JavaScript rendering, private/full stock, subscriptions, videos, enrichment and built-in alerts unsupported. DNS/proxy rebinding races remain. Dataset pushes/checkpoints are not atomic; hard kills can duplicate rows after resurrection. Deduplicate hostname + id + variant_id. Timed-out pagination retained a RUNNING checkpoint, not a completed summary; forced termination is not graceful abort.
+## Remaining limits
 
-[Store/competitors](STORE-AND-COMPETITORS.md) refreshes two relevant listings, truthful SEO/Store drafts, feature gaps and all five schema statuses. No paid competitor run/benchmark.
+Five successful fresh runs are evidence for this build/input/proxy configuration, not a universal storefront SLA. Upstream throttling still exists and can add minutes; budget exhaustion remains visible and finite. No login/challenge solver, JavaScript rendering, collection filtering, private inventory or enrichment added. Dataset/checkpoint writes are not atomic; hard kills can duplicate rows after resurrection, so consumers should deduplicate hostname + id + variant_id.
 
-1. Review [the feature branch](https://github.com/QuickLifeSolutions/shopifyproducts_scraper/tree/codex/shopify-store-readiness), resolve/accept throttling before rollout, merge into **master**. Do not deploy the earlier bare-HTTP audit branch alone.
-2. Console Actor **RTtOrCLuwbdkujaID → Source → version 0.0**: confirm Git `https://github.com/QuickLifeSolutions/shopifyproducts_scraper#master`; record previous latest **mLgIXEyCRA9f2k1Tb**. **buildTag is already latest: rebuilding can automatically advance production latest. Click Build only when ready to deploy.** No production build done here. Then inspect exact commit, schemas, logs, output links/useful rows and Publication automatic recheck. Schema presence does not guarantee runtime checks pass.
-3. Production **Input → JSON**: replace the entire saved body with **examples/input.json**, save, start a **new** run on the reviewed build after cooldown. Rebuild does not reset saved Actor/run/task inputs. Individually update intended saved tasks; none overwritten here. API example already matches examples/api-input.json.
-4. Locally supply valid proxy credentials through your secret environment, use fresh storage rather than SDK2 FILTERED/STATS, include Windows PowerShell in PATH. Run npm ci; npm test; npm run lint; npm run validate; apify validate-schema; npm audit --audit-level=moderate; node scripts/verify-evidence.mjs; node scripts/verify-current-evidence.mjs. Set fresh CRAWLEE_STORAGE_DIR and APIFY_LOCAL_STORAGE_DIR, then **apify run --purge --input-file examples/input.json**. Never use an unqualified production push.
-5. Other 15 Actors require separate identity/output inspection and private tests; YouTube also needs README/input schema. No Actor relisted or Store changes published in this session.
-
-Private Actor/evidence retained. Production rollout, relisting and fresh-input reliability are separate pending states. Feature-branch implementation and verification evidence are complete.
+The [Store/competitor report](STORE-AND-COMPETITORS.md) and [other 15-Actor queue](DELISTING-QUEUE.md) remain separate; no Store publication, pricing or permission changes were made.

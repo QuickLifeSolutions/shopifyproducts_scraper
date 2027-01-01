@@ -1,0 +1,67 @@
+{
+  "name": "default-empty-1",
+  "id": "dR98M6xlmN2TuQpAl",
+  "actId": "EcVXdeCli75Lqff51",
+  "buildId": "AZ9obSQEoCBVeP1wJ",
+  "status": "FAILED",
+  "startedAt": "2027-01-01T14:54:07.265Z",
+  "finishedAt": "2027-01-01T14:55:25.671Z",
+  "stats": {
+    "inputBodyLen": 406,
+    "migrationCount": 0,
+    "rebootCount": 0,
+    "restartCount": 0,
+    "durationMillis": 78275,
+    "resurrectCount": 0,
+    "runTimeSecs": 78.275,
+    "metamorph": 0,
+    "computeUnits": 0.005435763888888889,
+    "memAvgBytes": 93302318.37040798,
+    "memMaxBytes": 100298752,
+    "memCurrentBytes": 0,
+    "cpuAvgUsage": 3.2237627319183817,
+    "cpuMaxUsage": 54.95954343342044,
+    "cpuCurrentUsage": 0,
+    "netRxBytes": 719089,
+    "netTxBytes": 369364
+  },
+  "options": {
+    "build": "1.0.13",
+    "timeoutSecs": 180,
+    "memoryMbytes": 256,
+    "maxTotalChargeUsd": 0.1,
+    "isMaxTotalChargeUsdSetByUser": true,
+    "diskMbytes": 512
+  },
+  "usageTotalUsd": 0.0018363563247637618,
+  "summary": {
+    "status": "FAILED",
+    "stopReason": "rate_limited",
+    "requests": 3,
+    "sitemapPages": 0,
+    "products": 0,
+    "rows": 0,
+    "retries": 1,
+    "failures": [
+      {
+        "url": "https://www.deathwishcoffee.com/products/death-wish-coffee",
+        "stage": "PRODUCT",
+        "message": "HTTP 429; Retry-After exceeds the 65-second cumulative wait budget. Retry the run later."
+      }
+    ],
+    "startedAt": "2027-01-01T14:54:11.461Z",
+    "rateLimitResponses": 2,
+    "rateLimitWaitMillis": 59998,
+    "finishedAt": "2027-01-01T14:55:24.167Z",
+    "elapsedMillis": 72706
+  },
+  "rowCount": 0,
+  "datasetTotal": 0,
+  "datasetItemCountAfterSettling": 0,
+  "datasetId": "FENhucjVf0WFl95KQ",
+  "storeId": "ER4G3Cu5jxoJAusO8",
+  "output": {
+    "products": "https://api.apify.com/v2/datasets/FENhucjVf0WFl95KQ/items",
+    "summary": "https://api.apify.com/v2/key-value-stores/ER4G3Cu5jxoJAusO8/records/RUN_SUMMARY"
+  }
+}

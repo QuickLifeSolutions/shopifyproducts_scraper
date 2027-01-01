@@ -163,5 +163,3 @@ test('native HTTP client actually forwards through the configured custom proxy',
     try{const r=await transport.get(`http://127.0.0.1:${target.address().port}/product.json`);assert.equal(r.status,200);assert.equal(proxyCalls,1);assert.equal(targetCalls,1);}
     finally{await transport.close();}
 });
-
-

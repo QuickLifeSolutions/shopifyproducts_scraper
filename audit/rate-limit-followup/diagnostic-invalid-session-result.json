@@ -1,0 +1,64 @@
+{
+  "name": "diagnostic-invalid-session",
+  "id": "nttlkRhcSjDdTCBle",
+  "actId": "EcVXdeCli75Lqff51",
+  "buildId": "pF5YkQxq8lFrbWvrx",
+  "status": "FAILED",
+  "startedAt": "2027-01-01T14:31:54.979Z",
+  "finishedAt": "2027-01-01T14:31:58.280Z",
+  "stats": {
+    "inputBodyLen": 2274,
+    "migrationCount": 0,
+    "rebootCount": 0,
+    "restartCount": 0,
+    "durationMillis": 3140,
+    "resurrectCount": 0,
+    "runTimeSecs": 3.14,
+    "metamorph": 0,
+    "computeUnits": 0.00021805555555555556,
+    "memAvgBytes": 64837001.01408451,
+    "memMaxBytes": 83943424,
+    "memCurrentBytes": 0,
+    "cpuAvgUsage": 40.33687544440617,
+    "cpuMaxUsage": 44.73745454545455,
+    "cpuCurrentUsage": 0,
+    "netRxBytes": 2042,
+    "netTxBytes": 1692
+  },
+  "options": {
+    "build": "1.0.11",
+    "timeoutSecs": 180,
+    "memoryMbytes": 256,
+    "maxTotalChargeUsd": 0.1,
+    "isMaxTotalChargeUsdSetByUser": true,
+    "diskMbytes": 512
+  },
+  "usageTotalUsd": 0.00029968208550579023,
+  "summary": {
+    "status": "FAILED",
+    "stopReason": "runtime_error",
+    "requests": 0,
+    "sitemapPages": 0,
+    "products": 0,
+    "rows": 0,
+    "retries": 0,
+    "failures": [
+      {
+        "stage": "runtime",
+        "message": "Expected string `sessionId` to match `/^[\\w._~]+$/`, got `bounded-rate-diagnostic`"
+      }
+    ],
+    "startedAt": "2027-01-01T14:31:57.899Z",
+    "finishedAt": "2027-01-01T14:31:58.082Z",
+    "elapsedMillis": 183
+  },
+  "rowCount": 0,
+  "datasetTotal": 0,
+  "datasetItemCountAfterSettling": 0,
+  "datasetId": "gI4RPDsGpsufMTX7H",
+  "storeId": "SNyCwgHwfL0IfeLdd",
+  "output": {
+    "products": "https://api.apify.com/v2/datasets/gI4RPDsGpsufMTX7H/items",
+    "summary": "https://api.apify.com/v2/key-value-stores/SNyCwgHwfL0IfeLdd/records/RUN_SUMMARY"
+  }
+}

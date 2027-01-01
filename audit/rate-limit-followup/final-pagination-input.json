@@ -1,0 +1,22 @@
+{
+  "startUrls": [
+    {
+      "url": "https://www.tentree.com/"
+    }
+  ],
+  "maxRequestsPerCrawl": 2,
+  "maxItems": 50,
+  "maxTotalRequests": 25,
+  "maxSitemapPages": 10,
+  "maxConcurrency": 1,
+  "maxRequestRetries": 3,
+  "proxyConfig": {
+    "useApifyProxy": true
+  },
+  "checkForBanner": true,
+  "fetchHtml": false,
+  "debugLog": false,
+  "customData": {},
+  "extendOutputFunction": "({item,context,product})=>({...item,source_sitemap:context.sourceSitemap,source_variant_count:product.variants.length})",
+  "extendScraperFunction": "({label,sourceSitemap,url,filter,customData})=>{if(label!==\"FILTER_SITEMAP_URL\")return;customData.pages??=[];customData.urls??=[];if(customData.pages.includes(sourceSitemap)||customData.urls.includes(url)){filter(false);return;}customData.pages.push(sourceSitemap);customData.urls.push(url);}"
+}

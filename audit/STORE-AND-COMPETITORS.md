@@ -43,3 +43,5 @@ Authenticated metadata on 2027-01-01: Actor RTtOrCLuwbdkujaID isListed=false, de
 Official specifications consulted: [input](https://docs.apify.com/actors/development/actor-definition/input-schema), [output](https://docs.apify.com/actors/development/actor-definition/output-schema), [dataset](https://docs.apify.com/storage/dataset-schema), [KV](https://docs.apify.com/storage/key-value-store-schema), [publishing](https://docs.apify.com/actors/publishing), [graceful abort](https://docs.apify.com/api/v2/actor-run-abort-post).
 
 Publisher verification, account-only quality recommendations, icon/banner quality and public-task recommendations remain owner Console review items. No unseen dashboard findings are invented. Current test results and remaining reliability limitations are recorded in STATUS.md.
+
+Follow-up: private build 1.0.14 verified five fresh default/prefill/API runs and eleven rows across two real sitemap pages, including successful 429 recovery. See STATUS.md for the current evidence and timeout requirement. Production deployment/publication remain pending.

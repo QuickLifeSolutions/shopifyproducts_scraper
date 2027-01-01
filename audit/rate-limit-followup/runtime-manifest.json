@@ -1,0 +1,87 @@
+[
+  {
+    "path": "Dockerfile",
+    "sha256": "2c1e42dba1eb16e8f94d358c579dd005aeae1dd32f0c67bb64c70a27ead0a230",
+    "normalizedSha256": "2c1e42dba1eb16e8f94d358c579dd005aeae1dd32f0c67bb64c70a27ead0a230"
+  },
+  {
+    "path": "package.json",
+    "sha256": "f9636314f10d3c4c11f5719202e106e02e82f05ef8a43528e5146362f0fad78e",
+    "normalizedSha256": "f9636314f10d3c4c11f5719202e106e02e82f05ef8a43528e5146362f0fad78e"
+  },
+  {
+    "path": "package-lock.json",
+    "sha256": "42db2b2ac4fcae1a75e17a8707dbd556ccabb41bc7718d83017090c681e4dc7f",
+    "normalizedSha256": "42db2b2ac4fcae1a75e17a8707dbd556ccabb41bc7718d83017090c681e4dc7f"
+  },
+  {
+    "path": "main.js",
+    "sha256": "582ec4f5eebe9fa4ce30982293fbb168c32a0ccd62ca5ca980309b7a79390c15",
+    "normalizedSha256": "582ec4f5eebe9fa4ce30982293fbb168c32a0ccd62ca5ca980309b7a79390c15"
+  },
+  {
+    "path": "README.md",
+    "sha256": "9a61424404f9b6d8d938ddb8dc4df8b3dee4a008eb900a0b07a7b9731b8cbde1",
+    "normalizedSha256": "9a61424404f9b6d8d938ddb8dc4df8b3dee4a008eb900a0b07a7b9731b8cbde1"
+  },
+  {
+    "path": "INPUT_SCHEMA.json",
+    "sha256": "d5facb0d734830ed78cf770254c6c19cd3dc8e589b4785ba35619b70567391ca",
+    "normalizedSha256": "d5facb0d734830ed78cf770254c6c19cd3dc8e589b4785ba35619b70567391ca"
+  },
+  {
+    "path": ".dockerignore",
+    "sha256": "801fc3aa4f932b06a68b6d03b3c20a41f903fe065f512c1a80c162050a21f96c",
+    "normalizedSha256": "801fc3aa4f932b06a68b6d03b3c20a41f903fe065f512c1a80c162050a21f96c"
+  },
+  {
+    "path": "src/crawler-transport.js",
+    "sha256": "903818099bf27d46b79d0919fe5b495f359088ecded10e6a6f7e2dd28896aa4e",
+    "normalizedSha256": "903818099bf27d46b79d0919fe5b495f359088ecded10e6a6f7e2dd28896aa4e"
+  },
+  {
+    "path": "src/fns.js",
+    "sha256": "a73b5971a4c3ec170c8f12913ade69c3719feb0cf048523078e58295b86ddad0",
+    "normalizedSha256": "a73b5971a4c3ec170c8f12913ade69c3719feb0cf048523078e58295b86ddad0"
+  },
+  {
+    "path": "src/index.js",
+    "sha256": "ad2bf8aef666bad46ddc5c27a231425f3bdaa8278584907c301bf30c7ef5578f",
+    "normalizedSha256": "ad2bf8aef666bad46ddc5c27a231425f3bdaa8278584907c301bf30c7ef5578f"
+  },
+  {
+    "path": "src/scraper.js",
+    "sha256": "43135f2c3072e5ef8da8ba163c14d098e1ae69723c98391bc7d5d1037be57127",
+    "normalizedSha256": "43135f2c3072e5ef8da8ba163c14d098e1ae69723c98391bc7d5d1037be57127"
+  },
+  {
+    "path": ".actor/actor.json",
+    "sha256": "415143b1e77f8a985f0268f81106b3361c924dce8a833807adfaaa591ccb0b7d",
+    "normalizedSha256": "415143b1e77f8a985f0268f81106b3361c924dce8a833807adfaaa591ccb0b7d"
+  },
+  {
+    "path": ".actor/dataset_schema.json",
+    "sha256": "2a86fbf2a1147237871db881df80b253276e11e8f8db09a2daab4d3311225c3a",
+    "normalizedSha256": "2a86fbf2a1147237871db881df80b253276e11e8f8db09a2daab4d3311225c3a"
+  },
+  {
+    "path": ".actor/key_value_store_schema.json",
+    "sha256": "7b0515c56ddf4c5ae1f73dd448feb57a197a06a19a24ba5a704bc1c53ae5822e",
+    "normalizedSha256": "7b0515c56ddf4c5ae1f73dd448feb57a197a06a19a24ba5a704bc1c53ae5822e"
+  },
+  {
+    "path": ".actor/output_schema.json",
+    "sha256": "504382a0bf11609cca238beb3264b76a95c684cfe797c1c2dc9d16eb958eebbc",
+    "normalizedSha256": "504382a0bf11609cca238beb3264b76a95c684cfe797c1c2dc9d16eb958eebbc"
+  },
+  {
+    "path": "vendor/domutils-compat/index.js",
+    "sha256": "88ca0acc3719127fbfc5dbd9f92d1b5965da7b28153b92cf8a688a2417242de4",
+    "normalizedSha256": "d62ce8c274a28c8033774ce0d8dc3ea558d276719642d5258fc925c86db14ec2"
+  },
+  {
+    "path": "vendor/domutils-compat/package.json",
+    "sha256": "e89189540afca0d9265b4a0de4e38f4675ed70b828f6ba031fe8a6e7835e6527",
+    "normalizedSha256": "5a17f80b5b6f2675e86b353ff0a663fd04a7aa44142897a87db7cc2ecd61d370"
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "exitCode": 0,
+  "summary": {
+    "status": "SUCCEEDED",
+    "stopReason": "row_limit",
+    "requests": 2,
+    "sitemapPages": 0,
+    "products": 1,
+    "rows": 3,
+    "retries": 0,
+    "failures": [],
+    "startedAt": "2027-01-01T15:01:00.057Z",
+    "finishedAt": "2027-01-01T15:01:04.075Z",
+    "elapsedMillis": 4018
+  },
+  "storage": "isolated local storage; active account proxy credential used only in the child environment"
+}

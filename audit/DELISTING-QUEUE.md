@@ -4,7 +4,7 @@ User supplied 16 Actors. This session handles Shopify first, as explicitly confi
 
 | Actor | ID | Reported missing | Status |
 | --- | --- | --- | --- |
-| Shopify Products Scraper | RTtOrCLuwbdkujaID | Output schema | Feature branch implementation and private testing in progress; production rebuild pending |
+| Shopify Products Scraper | RTtOrCLuwbdkujaID | Output schema | Code/schema fixes and private verification complete; owner production rebuild/relisting pending |
 | Linkedin Profile Explorer | 5y1ishIGidjpWwlMA | Output schema | Pending individual repository/identity audit |
 | Pro SEO Audit Tool | dy90AnPuJllvOt7X6 | Output schema | Pending |
 | Broken Link Checker | pB8VOTFMrHx6eX48X | Output schema | Pending |

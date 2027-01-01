@@ -48,4 +48,4 @@ for(const item of read('audit/current/runtime-manifest.json')){
     const text=execFileSync('git',['show',`${historicalCommit}:${item.path}`],{encoding:'utf8'}).replaceAll('\r\n','\n');
     assert.equal(createHash('sha256').update(text).digest('hex'),item.normalizedSha256,item.path);
 }
-console.log('Current hosted rows, output URLs, budgets, abort, source hashes and production boundaries verified; default-run rate-limit blocker remains explicit.');
+console.log('Historical hosted evidence verified against its recorded runtime commit; current readiness is assessed by the follow-up evidence checks.');

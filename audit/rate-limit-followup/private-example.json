@@ -1,0 +1,9 @@
+{
+  "actorId": "EcVXdeCli75Lqff51",
+  "buildId": "8fDUwakBxq50keEQc",
+  "exampleRunInput": {
+    "body": "{\n  \"startUrls\": [\n    {\n      \"url\": \"https://www.deathwishcoffee.com/products/death-wish-coffee\"\n    }\n  ],\n  \"maxRequestsPerCrawl\": 1,\n  \"maxItems\": 3,\n  \"maxTotalRequests\": 20,\n  \"maxSitemapPages\": 10,\n  \"maxConcurrency\": 1,\n  \"maxRequestRetries\": 3,\n  \"proxyConfig\": {\n    \"useApifyProxy\": true\n  },\n  \"checkForBanner\": true,\n  \"fetchHtml\": false,\n  \"debugLog\": false,\n  \"customData\": {},\n  \"extendOutputFunction\": \"async ({ item }) => item\",\n  \"extendScraperFunction\": \"async () => {}\"\n}\n",
+    "contentType": "application/json; charset=utf-8"
+  },
+  "verifiedAt": "2027-01-01T15:00:15.165Z"
+}
