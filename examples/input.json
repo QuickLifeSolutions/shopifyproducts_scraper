@@ -1,15 +1,15 @@
 {
   "startUrls": [
     {
-      "url": "https://smylelabs.com/"
+      "url": "https://www.deathwishcoffee.com/products/death-wish-coffee"
     }
   ],
   "maxRequestsPerCrawl": 1,
   "maxItems": 3,
-  "maxTotalRequests": 100,
-  "maxSitemapPages": 20,
+  "maxTotalRequests": 20,
+  "maxSitemapPages": 10,
   "maxConcurrency": 1,
-  "maxRequestRetries": 3,
+  "maxRequestRetries": 1,
   "proxyConfig": {
     "useApifyProxy": true
   },

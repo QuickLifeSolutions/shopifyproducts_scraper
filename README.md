@@ -2,21 +2,21 @@
 
 Extract public Shopify product variants for catalog analysis and price monitoring. Supply store roots to traverse their product sitemaps, or supply individual product URLs. Each default dataset row represents **one variant**, including product/variant IDs, SKU, price, observed currency, images, description and available variant attributes.
 
-This is an HTTP scraper. It does not execute JavaScript, log in, solve challenges, guarantee access to every store, or discover private inventory. Some storefronts block public product JSON endpoints even when their sitemaps are accessible. Such failures remain visible in `RUN_SUMMARY`; partial rows are retained.
+JSON endpoints use `Accept: application/json` over HTTP/1.1 while retaining Crawlee session and proxy assignment. This is an HTTP scraper. It does not execute JavaScript, log in, solve challenges, guarantee access to every store, or discover private inventory. Some storefronts block public product JSON endpoints even when their sitemaps are accessible. Such failures remain visible in `RUN_SUMMARY`; partial rows are retained.
 
 ## Quick start
 
-Use the maintained [example input](examples/input.json). The same input is used by runtime defaults, the Input form and [API example](examples/api-input.json). The small example discovers at most one product and saves at most three variants from the original example store; public availability can change.
+Use the maintained [example input](examples/input.json). The same input is used by runtime defaults, the Input form and [API example](examples/api-input.json). The small example fetches one known public product and saves at most three variants from a public Shopify product endpoint; public availability can change.
 
 ```json
 {
-  "startUrls": [{ "url": "https://smylelabs.com/" }],
+  "startUrls": [{ "url": "https://www.deathwishcoffee.com/products/death-wish-coffee" }],
   "maxRequestsPerCrawl": 1,
   "maxItems": 3,
-  "maxTotalRequests": 100,
-  "maxSitemapPages": 20,
+  "maxTotalRequests": 20,
+  "maxSitemapPages": 10,
   "maxConcurrency": 1,
-  "maxRequestRetries": 3,
+  "maxRequestRetries": 1,
   "proxyConfig": { "useApifyProxy": true },
   "checkForBanner": true,
   "fetchHtml": false,
@@ -37,10 +37,10 @@ An omitted input or `{}` uses the maintained example. An explicitly cleared `sta
 | --- | --- | --- |
 | `maxRequestsPerCrawl` | 1 | Global successfully processed product cap; one product may produce many variant rows. 0 removes this cap. |
 | `maxItems` | 3 | Global dataset row cap; 0 removes this cap. May truncate the final product's variants. |
-| `maxTotalRequests` | 100 | All actual HTTP navigation attempts, including robots, sitemaps, currency, HTML, redirects, crawler retries and session rotations. Always bounded. |
-| `maxSitemapPages` | 20 | Independent sitemap document budget. |
+| `maxTotalRequests` | 20 | All actual HTTP navigation attempts, including robots, sitemaps, currency, HTML, redirects, crawler retries and session rotations. Always bounded. |
+| `maxSitemapPages` | 10 | Independent sitemap document budget. |
 | `maxConcurrency` | 1 | Concurrent product fetches; discovery is sequential. |
-| `maxRequestRetries` | 3 | Crawlee request retries and session-rotation limit. Blocked sessions (including 403/429) are retired and retried with fresh sessions. All actual attempts share the HTTP budget; zero disables retries/rotations. |
+| `maxRequestRetries` | 1 | Crawlee request retries and session-rotation limit. Blocked sessions (including 403/429) are retired and retried with fresh sessions. All actual attempts share the HTTP budget; zero disables retries/rotations. |
 | `checkForBanner` | true | Require a Shopify marker in robots.txt for root discovery. Does not apply to a direct product URL. |
 | `fetchHtml` | false | Extra static HTML request exposing Cheerio `context.$` to hooks. No rendered browser. |
 
@@ -96,7 +96,7 @@ Dataset pushes and KV checkpoints are not a cross-store transaction. A hard kill
 
 ## Development
 
-Use Node 22 or 24 and the committed lockfile:
+Use Node 22.13+ or 24 and the committed lockfile:
 
 ```bash
 npm ci
@@ -110,11 +110,11 @@ apify run --input-file examples/input.json
 
 Local runs need working Apify proxy credentials, typically `APIFY_PROXY_PASSWORD`. SDK 3 uses the platform-provided proxy password without SDK 2's unnecessary `/v2/users/me` lookup, which can fail under limited run tokens. On Windows, include Windows PowerShell in PATH for SDK memory telemetry. Local data is isolated from cloud data. CI verifies a clean install, tests, lint, schemas and dependencies on Linux Node 22/24 without deploying anything.
 
-Targeted overrides update `basic-ftp` to 6.2.6 (upstream transitive security fixes) and Crawlee's `minimatch` to 11.0.9 (security fixes; Node 22/24 supported). The scraper does not use FTP or Crawlee glob matching; local and cloud SDK startup verify integration. Revisit overrides when upstream dependencies adopt fixed versions.
+Security overrides pin patched `basic-ftp`, `minimatch`, `parse5` and `css-what`. Cheerio 1.x needs DOM predicates removed from patched `domutils` 4: the small local `vendor/domutils-compat` adapter re-exports those predicates from `domhandler`, while all traversal/text algorithms come from upstream `domutils` 4.1.2. Node 22.13+ is required for CommonJS/ESM interoperability. The Docker build copies this adapter before `npm ci`; preserve it when packaging. Regression tests cover XML selectors, HTML extraction and real Crawlee transport. Remove overrides/adapter when compatible upstream versions absorb the fixes.
 
 ## Rebuild and reset inputs
 
-After owner review: merge `codex/shopify-crawler-session-fix` into `master`, build production version **0.0** from its existing Git source, then deliberately promote that successful build to `latest`. Do not deploy by running an unqualified `apify push`. Existing production source and tags remain unchanged during this audit.
+After owner review: merge `codex/shopify-store-readiness` into `master`, build production version **0.0** from its existing Git source, then deliberately promote that successful build to `latest`. Do not deploy by running an unqualified `apify push`. Existing production source and tags remain unchanged during this audit.
 
 For a fresh run, open production **Input → JSON**, replace the entire input with `examples/input.json`, save and start a **new** run using the rebuilt version. A rebuild does not reset saved inputs. For each existing saved task, open its Input → JSON and replace/update the stored input explicitly; do not overwrite customer tasks automatically. Old `urls`/`useProxy`/`waitForSelector` or helloWorld samples must be removed. For a local clean run use a fresh `CRAWLEE_STORAGE_DIR`/`APIFY_LOCAL_STORAGE_DIR` and `apify run --purge --input-file examples/input.json`.
 

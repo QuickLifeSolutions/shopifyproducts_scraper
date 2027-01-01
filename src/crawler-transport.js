@@ -69,6 +69,13 @@ export async function createCrawlerTransport({ input, proxyConfiguration, config
             options.throwHttpErrors = false;
             options.retry = { limit: 0 };
             options.signal = operation.signal;
+            if (new URL(request.url).pathname.endsWith('.json')) {
+                // These are data endpoints, not browser document navigations.
+                // Keep Crawlee's session/proxy token while requesting JSON over
+                // HTTP/1.1; some storefronts challenge HTTP/2 document requests.
+                options.headers = { ...options.headers, accept: 'application/json' };
+                options.http2 = false;
+            }
         }],
         requestHandler: async ({ request, response, body }) => {
             settle(request.uniqueKey, null, { status: response.statusCode, headers: response.headers, body: body.toString('utf8') });

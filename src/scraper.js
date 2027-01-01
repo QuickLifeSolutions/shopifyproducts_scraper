@@ -174,10 +174,11 @@ export async function scrape(input, io) {
             if (!summary.stopReason && input.maxRequestsPerCrawl && summary.products >= input.maxRequestsPerCrawl) summary.stopReason = 'product_limit';
             if (!summary.stopReason) summary.stopReason = 'exhausted';
             summary.status = summary.failures.length || ['request_budget', 'sitemap_budget', 'write_failure'].includes(summary.stopReason) ? 'FAILED' : 'SUCCEEDED';
+            if (summary.status === 'FAILED' && summary.stopReason === 'exhausted') summary.stopReason = 'source_failures';
             if (!summary.products && !summary.recognizedSitemaps && summary.status === 'SUCCEEDED') { summary.status = 'FAILED'; summary.failures.push({ stage: 'discovery', message: 'No recognized product sitemap or product result' }); }
             await extendScraper({ ...helpers, label: 'FINISHED' });
         }
-    } catch (error) { summary.status = cancelled ? 'ABORTED' : 'FAILED'; summary.failures.push({ stage: 'runtime', message: error.message.slice(0, 400) }); }
+    } catch (error) { summary.status = cancelled ? 'ABORTED' : 'FAILED'; summary.stopReason ??= cancelled ? 'cancelled' : 'runtime_error'; summary.failures.push({ stage: 'runtime', message: error.message.slice(0, 400) }); }
     finally { terminal = true; summary.finishedAt = new Date().toISOString(); summary.elapsedMillis = Date.now() - Date.parse(summary.startedAt); try { await save(); await io.close?.(); } finally { finish(); } }
     return summary;
 }

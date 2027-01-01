@@ -9,12 +9,12 @@
       "description": "Public Shopify store roots or direct product URLs. Collection URLs retain legacy store-wide sitemap discovery and produce a scope warning; collection filtering is not applied. Remote URL-list imports are unsupported. The bounded example discovers one product and saves at most three variant rows.",
       "default": [
         {
-          "url": "https://smylelabs.com/"
+          "url": "https://www.deathwishcoffee.com/products/death-wish-coffee"
         }
       ],
       "prefill": [
         {
-          "url": "https://smylelabs.com/"
+          "url": "https://www.deathwishcoffee.com/products/death-wish-coffee"
         }
       ],
       "editor": "requestListSources",
@@ -99,8 +99,8 @@
     "maxRequestRetries": {
       "title": "Max request retries",
       "description": "Crawler retry limit and blocked-session rotation limit per request. All attempts share maxTotalRequests; zero disables retries and rotations.",
-      "default": 3,
-      "prefill": 3,
+      "default": 1,
+      "prefill": 1,
       "type": "integer",
       "editor": "number",
       "minimum": 0,
@@ -129,8 +129,8 @@
       "type": "integer",
       "editor": "number",
       "description": "Total actual HTTP attempt budget, including discovery, redirects, crawler retries and blocked-session rotations. Exhaustion is a visible partial failure.",
-      "default": 100,
-      "prefill": 100,
+      "default": 20,
+      "prefill": 20,
       "minimum": 1,
       "maximum": 100000
     },
@@ -139,8 +139,8 @@
       "type": "integer",
       "editor": "number",
       "description": "Maximum fetched sitemap documents, independent of product/row limits.",
-      "default": 20,
-      "prefill": 20,
+      "default": 10,
+      "prefill": 10,
       "minimum": 1,
       "maximum": 10000
     }

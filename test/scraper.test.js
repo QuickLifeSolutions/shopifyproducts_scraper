@@ -66,6 +66,26 @@ test('omitted input uses aligned defaults, cleared list and invalid limits fail'
 test('missing optional fields, safe IDs, unavailable status, and zero/false survive mapping',()=>{
     const rows=productRows({id:'gid://shopify/Product/9007199254740993',title:'x',variants:[{id:'9007199254740994',price:0,requires_shipping:false}]},root,null);assert.equal(rows[0].id,'9007199254740993');assert.equal(rows[0].availability,'unknown');assert.equal(rows[0].additional.requires_shipping,false);assert.deepEqual(rows[0].images_urls,[]);
 });
+
+test('variant option names cannot overwrite reserved typed diagnostics',()=>{
+    const p = product();
+    p.options = [{name:'Stock count'},{name:'Requires shipping'},{name:'Scraped at'}];
+    p.variants = [{id:10,price:'0',inventory_quantity:'0',requires_shipping:false,option1:'not inventory',option2:'not shipping',option3:'not a timestamp'}];
+    const row = productRows(p,root,'GBP')[0];
+    assert.equal(row.additional.stock_count,0);
+    assert.equal(row.additional.requires_shipping,false);
+    assert(Number.isFinite(Date.parse(row.additional.scraped_at)));
+    assert.equal(row.availability,'out of stock');
+    p.variants[0].inventory_quantity = 'not a number';
+    assert.equal(productRows(p,root,null)[0].additional.stock_count,null);
+});
+
+test('canonical product seeds deduplicate after query and JSON suffix normalization',()=>{
+    const input = normalizeInput({startUrls:[{url:`${root}products/a.json?view=x`},{url:`${root}products/a/`},{url:`${root}products/a#details`}]});
+    assert.deepEqual(input.startUrls,[{url:`${root}products/a`}]);
+    assert.throws(()=>normalizeInput({extendOutputFunction:42}),/function string/);
+    assert.throws(()=>normalizeInput({customData:[]}),/customData/);
+});
 test('active cancellation aborts in-flight work and final summary/checkpoint survive teardown',async()=>{
     let cancel;let signalled=false;
     const r=await run({}, {io:{onCancel:(fn)=>{cancel=fn;}},get:async(url,{signal},routes)=>{if(url.endsWith('/products/a.json')){setTimeout(()=>cancel(),5);await new Promise((resolve,reject)=>{signal.addEventListener('abort',()=>{signalled=true;reject(new Error('aborted'));},{once:true});});}return routes[url];}});

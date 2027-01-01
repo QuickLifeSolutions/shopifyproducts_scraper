@@ -4,19 +4,22 @@ import { createCrawlerTransport } from './crawler-transport.js';
 import { scrape } from './scraper.js';
 export { scrape } from './scraper.js';
 
-export const DEFAULTS = { startUrls: [{ url: 'https://smylelabs.com/' }], maxRequestsPerCrawl: 1, maxItems: 3, maxTotalRequests: 100, maxSitemapPages: 20, maxConcurrency: 1, maxRequestRetries: 3, proxyConfig: { useApifyProxy: true }, checkForBanner: true, fetchHtml: false, debugLog: false, customData: {}, extendOutputFunction: 'async ({ item }) => item', extendScraperFunction: 'async () => {}' };
+export const DEFAULTS = { startUrls: [{ url: 'https://www.deathwishcoffee.com/products/death-wish-coffee' }], maxRequestsPerCrawl: 1, maxItems: 3, maxTotalRequests: 20, maxSitemapPages: 10, maxConcurrency: 1, maxRequestRetries: 1, proxyConfig: { useApifyProxy: true }, checkForBanner: true, fetchHtml: false, debugLog: false, customData: {}, extendOutputFunction: 'async ({ item }) => item', extendScraperFunction: 'async () => {}' };
 export function normalizeInput(raw = {}) {
     if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new Error('Input must be an object');
     for (const key of ['urls', 'waitForSelector', 'useProxy']) if (key in raw) throw new Error(`Unsupported input ${key}; use startUrls/proxyConfig; JavaScript rendering is not supported`);
     const input = { ...DEFAULTS, ...raw };
     if (!Array.isArray(input.startUrls) || !input.startUrls.length || input.startUrls.length > 100) throw new Error('startUrls must contain 1–100 public store or product URLs');
-    input.startUrls = [...new Set(input.startUrls.map((s) => publicUrl(typeof s === 'string' ? s : s?.url).href))].map((url) => ({ url }));
+    input.startUrls = input.startUrls.map((s) => ({ url: publicUrl(typeof s === 'string' ? s : s?.url).href }));
     for (const source of input.startUrls) {
         const url = new URL(source.url);
         if (/\/products\//.test(url.pathname)) { url.pathname = url.pathname.replace(/\.json$/, '').replace(/\/$/, ''); url.search = ''; source.url = url.href; }
     }
+    input.startUrls = [...new Set(input.startUrls.map(({ url }) => url))].map((url) => ({ url }));
     for (const [key, min, max] of [['maxRequestsPerCrawl', 0, 100000], ['maxItems', 0, 1000000], ['maxTotalRequests', 1, 100000], ['maxSitemapPages', 1, 10000], ['maxConcurrency', 1, 50], ['maxRequestRetries', 0, 5]]) if (!Number.isSafeInteger(input[key]) || input[key] < min || input[key] > max) throw new Error(`${key} must be an integer between ${min} and ${max}`);
     for (const key of ['checkForBanner', 'fetchHtml', 'debugLog']) if (typeof input[key] !== 'boolean') throw new Error(`${key} must be boolean`);
+    for (const key of ['extendOutputFunction', 'extendScraperFunction']) if (typeof input[key] !== 'string') throw new Error(`${key} must be a JavaScript function string`);
+    if (!input.customData || typeof input.customData !== 'object' || Array.isArray(input.customData)) throw new Error('customData must be an object');
     if (!input.proxyConfig || typeof input.proxyConfig !== 'object' || Array.isArray(input.proxyConfig)) throw new Error('proxyConfig must be an object');
     return input;
 }

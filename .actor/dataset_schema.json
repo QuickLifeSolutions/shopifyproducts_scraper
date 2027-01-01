@@ -34,7 +34,8 @@
         "type": "string"
       },
       "variant_id": {
-        "type": "string"
+        "type": "string",
+        "description": "Stable public variant ID, preserved as a string."
       },
       "title": {
         "type": "string"
@@ -46,80 +47,93 @@
         "type": [
           "string",
           "null"
-        ]
+        ],
+        "description": "Store currency from public meta.json, or null when unavailable. Never inferred from price."
       },
       "size": {
         "type": [
           "string",
           "null"
-        ]
+        ],
+        "description": "Store currency from public meta.json, or null when unavailable. Never inferred from price."
       },
       "material": {
         "type": [
           "string",
           "null"
-        ]
+        ],
+        "description": "Store currency from public meta.json, or null when unavailable. Never inferred from price."
       },
       "display_name": {
         "type": [
           "string",
           "null"
-        ]
+        ],
+        "description": "Store currency from public meta.json, or null when unavailable. Never inferred from price."
       },
       "description": {
         "type": [
           "string",
           "null"
-        ]
+        ],
+        "description": "Store currency from public meta.json, or null when unavailable. Never inferred from price."
       },
       "currency": {
         "type": [
           "string",
           "null"
-        ]
+        ],
+        "description": "Store currency from public meta.json, or null when unavailable. Never inferred from price."
       },
       "product_type": {
         "type": [
           "string",
           "null"
-        ]
+        ],
+        "description": "Store currency from public meta.json, or null when unavailable. Never inferred from price."
       },
       "brand": {
         "type": [
           "string",
           "null"
-        ]
+        ],
+        "description": "Store currency from public meta.json, or null when unavailable. Never inferred from price."
       },
       "created_at": {
         "type": [
           "string",
           "null"
-        ]
+        ],
+        "format": "date-time"
       },
       "updated_at": {
         "type": [
           "string",
           "null"
-        ]
+        ],
+        "format": "date-time"
       },
       "published_at": {
         "type": [
           "string",
           "null"
-        ]
+        ],
+        "format": "date-time"
       },
       "availability": {
         "enum": [
           "in stock",
           "out of stock",
           "unknown"
-        ]
+        ],
+        "description": "Public availability flag, otherwise public stock count, otherwise unknown."
       },
       "price": {
         "type": [
           "number",
           "null"
-        ]
+        ],
+        "description": "Variant price in the observed store currency; zero is a valid price."
       },
       "images_urls": {
         "type": "array",
@@ -141,7 +155,12 @@
           "variant_attributes",
           "scraped_at",
           "requires_shipping",
-          "stock_count"
+          "stock_count",
+          "variant_title",
+          "barcode",
+          "taxcode",
+          "weight",
+          "tags"
         ],
         "properties": {
           "variant_attributes": {
@@ -168,6 +187,34 @@
             "items": {
               "type": "string"
             }
+          },
+          "variant_title": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Store currency from public meta.json, or null when unavailable. Never inferred from price."
+          },
+          "barcode": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Store currency from public meta.json, or null when unavailable. Never inferred from price."
+          },
+          "taxcode": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Store currency from public meta.json, or null when unavailable. Never inferred from price."
+          },
+          "weight": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Store currency from public meta.json, or null when unavailable. Never inferred from price."
           }
         }
       }

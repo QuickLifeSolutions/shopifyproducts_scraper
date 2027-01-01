@@ -1,0 +1,12 @@
+{
+  "name": "domutils",
+  "version": "4.1.2-compat.0",
+  "private": true,
+  "type": "module",
+  "exports": "./index.js",
+  "engines": { "node": ">=22.13.0" },
+  "dependencies": {
+    "domutils-patched": "npm:domutils@4.1.2",
+    "domhandler": "5.0.3"
+  }
+}

@@ -7,7 +7,9 @@ import { createCrawlerTransport } from '../src/crawler-transport.js';
 test('real CheerioCrawler rotates blocked sessions, preserves healthy sessions and counts every navigation', async (t) => {
     log.setLevel(log.LEVELS.ERROR);
     let calls = 0;
-    const server = http.createServer((_request, response) => {
+    const server = http.createServer((request, response) => {
+        assert.equal(request.headers.accept, 'application/json');
+        assert.equal(request.httpVersion, '1.1');
         calls++;
         response.writeHead(calls === 1 ? 403 : 200, { 'content-type': 'application/json' });
         response.end(JSON.stringify({ product: { id: 1 }, calls }));

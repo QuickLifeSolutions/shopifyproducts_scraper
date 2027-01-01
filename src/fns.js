@@ -56,7 +56,8 @@ export function productRows(product, url, currency) {
     return product.variants.map((variant) => {
         if (!variant.id) throw new Error('Variant has no stable ID');
         const { name, props } = getVariantAttributes(variant, product);
-        const stock = variant.inventory_quantity ?? variant.inventoryQuantity ?? null;
+        const rawStock = variant.inventory_quantity ?? variant.inventoryQuantity;
+        const stock = rawStock !== null && rawStock !== undefined && rawStock !== '' && Number.isFinite(Number(rawStock)) ? Number(rawStock) : null;
         const available = variant.available ?? variant.availableForSale ?? variant.available_for_sale;
         const price = variant.price === null || variant.price === undefined || variant.price === '' ? null : Number(variant.price);
         return {
@@ -70,7 +71,7 @@ export function productRows(product, url, currency) {
             product_type: product.product_type ?? product.productType ?? null, brand: product.vendor ?? null,
             images_urls: uniqueNonEmptyArray([images.find((image) => String(image.id) === String(variant.image_id))?.src, ...images.filter((image) => !image.variant_ids?.length).map((image) => image.src), product.image?.src].filter(Boolean).map((src) => new URL(src, url).href)),
             video_urls: [], created_at: safeIsoDate(product.created_at), updated_at: safeIsoDate(product.updated_at), published_at: safeIsoDate(product.published_at),
-            additional: { variant_attributes: name, variant_title: variant.title ?? null, scraped_at: new Date().toISOString(), barcode: variant.barcode ?? null, taxcode: variant.taxcode ?? null, stock_count: stock, tags: Array.isArray(product.tags) ? product.tags : String(product.tags ?? '').split(/,\s*/).filter(Boolean), weight: variant.weight != null ? `${variant.weight} ${variant.weight_unit ?? ''}`.trim() : null, requires_shipping: variant.requires_shipping ?? variant.requiresShipping ?? null, ...props },
+            additional: { ...props, variant_attributes: name, variant_title: variant.title ?? null, scraped_at: new Date().toISOString(), barcode: variant.barcode ?? null, taxcode: variant.taxcode ?? null, stock_count: stock, tags: Array.isArray(product.tags) ? product.tags : String(product.tags ?? '').split(/,\s*/).filter(Boolean), weight: variant.weight != null ? `${variant.weight} ${variant.weight_unit ?? ''}`.trim() : null, requires_shipping: variant.requires_shipping ?? variant.requiresShipping ?? null },
         };
     });
 }
